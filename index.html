@@ -32,8 +32,8 @@ a { color: inherit; }
 /* topo */
 header { position: absolute; inset: 0 0 auto; z-index: 2; }
 header .wrap { display: flex; justify-content: space-between; align-items: center; height: 84px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 110%; font-size: 20px; text-decoration: none; }
-.logo img { width: 36px; height: 36px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 850; font-stretch: 125%; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+.logo img { width: 36px; height: 36px; filter: drop-shadow(0 0 10px rgba(47,123,255,.35)); }
 .logo span, h1, h2 { background: linear-gradient(180deg, #ffffff 0%, #e2e6ec 45%, #a3acb9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; } .logo b { -webkit-text-fill-color: var(--blue); }
 header nav { display: flex; gap: 26px; font-weight: 600; font-size: 15px; } header nav a { text-decoration: none; opacity: .85; } header nav a:hover { opacity: 1; }
 
@@ -97,7 +97,7 @@ footer p { max-width: 70em; line-height: 1.6; }
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#"><img src="img/icon.png" alt=""><span>Skyline <b>Pool</b></span></a>
+  <a class="logo" href="#"><img src="img/logo.svg" alt=""><span>Skyline <b>Pool</b></span></a>
   <nav aria-label="Secções"><a href="#locais">Locais</a><a href="#jogo">O jogo</a><a href="#descarregar">Descarregar</a></nav>
 </div></header>
 
@@ -173,7 +173,7 @@ footer p { max-width: 70em; line-height: 1.6; }
 </main>
 
 <footer><div class="wrap">
-  <a class="logo" href="#"><img src="img/icon.png" alt=""><span>Skyline <b>Pool</b></span></a>
+  <a class="logo" href="#"><img src="img/logo.svg" alt=""><span>Skyline <b>Pool</b></span></a>
   <p>Os negócios dos locais são inventados. Cidades: © colaboradores do OpenStreetMap (ODbL). Relevo: Terrain Tiles (AWS Open Data). Imagem de satélite: Sentinel-2 cloudless, s2maps.eu, de EOX IT Services GmbH (contém dados Copernicus Sentinel modificados de 2016 e 2017), CC BY 4.0. Mobiliário, plantas, céus e materiais: Poly Haven (CC0). Personagens: MakeHuman (CC0). Movimentos: CMU Graphics Lab Motion Capture Database. Letra: Archivo (SIL Open Font License).</p>
 </div></footer>
 
