@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: ws: wss: https: http://localhost:*;" />
   <title>Skyline Pool</title>
-  <script type="module" crossorigin src="./assets/index-BAeDmxut.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BsKHeg_I.css">
+  <script type="module" crossorigin src="./assets/index-BwR98MdT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BflKLcny.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -26,7 +26,7 @@
       <div class="brand"><i class="logo-mark simple"></i><div class="wordmark small">Skyline <b>Pool</b></div></div>
       <nav class="tabs" id="tabs"><button data-tab="play" class="on">Jogar</button><button data-tab="custom">Personalizar</button><button data-tab="profile">Perfil</button></nav>
       <div class="top-right">
-        <div class="lvl-chip" id="profileChip"><b id="pLevel">1</b><span><em id="pName">Jogador</em><i class="xp"><i id="pXp"></i></i></span></div>
+        <button class="lvl-chip" id="profileChip"><span class="lvl-face" id="pFace"></span><span class="lvl-txt"><em id="pName">Jogador</em><i class="xp"><i id="pXp"></i></i></span><b id="pLevel">1</b></button>
         <button class="btn small icon-btn" id="btnSocial" title="Amigos e quem está online"><i class="ic" data-ic="users"></i><span>Amigos</span><b class="badge hidden" id="socialBadge"></b></button>
         <div class="money"><span class="coin"></span><b id="pCoins">0</b></div>
         <button class="btn small icon-btn only" id="btnFull" title="Ecrã inteiro"><i class="ic" data-ic="expand"></i></button>
@@ -70,10 +70,14 @@
     </section>
 
     <section class="pane hidden panel" data-pane="profile">
-      <h2>Perfil</h2>
-      <label class="field">Nome de utilizador<span class="user-row"><span class="at">@</span><input id="sName" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="o_teu_nome" /><button class="btn small primary" id="sNameSave">Guardar</button></span></label>
-      <p class="user-hint" id="sNameHint">É assim que te veem no online. Só tu o podes usar.</p>
-      <dl class="facts grid" id="statsGrid"></dl>
+      <div class="pf-head"><div id="pfFace"></div><div class="pf-id"><h2 id="pfName"></h2><div class="lvl-line"><b id="pfLevel"></b><span id="pfNext"></span></div><i class="xp wide"><i id="pfXp"></i></i><button class="btn small ghost" id="pfLook">Mudar de personagem</button></div></div>
+      <div class="scroll">
+        <dl class="facts grid" id="statsGrid"></dl>
+        <h3>Locais</h3><div class="pf-venues" id="pfVenues"></div>
+        <h3>Nome de utilizador</h3>
+        <span class="user-row"><span class="at">@</span><input id="sName" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="o_teu_nome" aria-label="Nome de utilizador" /><button class="btn small primary" id="sNameSave">Guardar</button></span>
+        <p class="user-hint" id="sNameHint">É assim que te veem no online. Só tu o podes usar.</p>
+      </div>
     </section>
 
     <nav class="maps" id="maps" aria-label="Mapas e locais"><div class="map-tabs" id="mapTabs"></div><div class="route" id="venueList"></div></nav>
@@ -84,7 +88,8 @@
     <div id="mmPick" class="mm-pick">
       <h2>Jogar online</h2><p class="mm-place" id="mmPlace"></p>
       <button class="mm-opt main" id="mmRandom"><i class="ic" data-ic="shuffle"></i><span><b>Adversário aleatório</b><small id="mmRandomNote">Alguém que esteja a jogar neste local</small></span></button>
-      <button class="mm-opt" id="mmCreate"><i class="ic" data-ic="users"></i><span><b>Criar sala para um amigo</b><small>Recebes um código para lhe mandar. Sem moedas em jogo.</small></span></button>
+      <button class="mm-opt" id="mmFriend"><i class="ic" data-ic="users"></i><span><b>Desafiar um amigo</b><small>Escolhe quem está online e convida-o. Sem moedas em jogo.</small></span></button>
+      <button class="mm-opt" id="mmCreate"><i class="ic" data-ic="copy"></i><span><b>Criar uma sala</b><small>Recebes um código para mandar a quem quiseres.</small></span></button>
       <div class="mm-opt join"><i class="ic" data-ic="hash"></i><span><b>Tenho um código</b><span class="mm-join"><input id="mmCode" maxlength="5" placeholder="ABCDE" autocomplete="off" spellcheck="false" aria-label="Código da sala" /><button class="btn blue" id="mmJoin">Entrar</button></span></span></div>
     </div>
     <div id="mmWait" class="mm-wait hidden">
@@ -119,23 +124,21 @@
       <label class="field">Ajuda na mira<select id="sAssist"><option value="full">Completa: mostra se a bola entra</option><option value="normal">Normal: mostra só a direção</option><option value="pro">Pro: linha curta, sem correção</option><option value="off">Desligada</option></select></label>
       <label class="field"><span>Sensibilidade da mira <output id="sSensV"></output></span><input type="range" id="sSens" min="0.3" max="2" step="0.05" /></label>
       <label class="field">Vista no início de cada partida<select id="sView"><option value="aim">Atrás do jogador</option><option value="cue">Ao longo do taco</option><option value="top">De cima</option></select></label>
-      <label class="field">&nbsp;</label>
-      <label class="field row"><input type="checkbox" id="sMap" /> Mostrar o mapa da mesa</label>
+      <div class="toggles"><label class="field row"><input type="checkbox" id="sMap" /> Mostrar o mapa da mesa</label>
       <label class="field row"><input type="checkbox" id="sTray" /> Mostrar as bolas que já entraram</label>
-      <label class="field row"><input type="checkbox" id="sHints" /> Mostrar dicas no fundo do ecrã</label>
+      <label class="field row"><input type="checkbox" id="sHints" /> Mostrar dicas no fundo do ecrã</label></div>
     </div>
     <div data-s="video" class="two hidden">
       <label class="field">Qualidade gráfica<select id="sQuality"><option value="low">Baixa</option><option value="medium">Média</option><option value="high">Alta</option><option value="ultra">Ultra</option></select></label>
       <label class="field"><span>Brilho <output id="sBrightV"></output></span><input type="range" id="sBright" min="0.7" max="1.35" step="0.05" /></label>
       <label class="field">Tamanho dos menus<select id="sScale"><option value="0.9">Pequeno</option><option value="1">Normal</option><option value="1.12">Grande</option><option value="1.25">Muito grande</option></select></label>
-      <label class="field">&nbsp;</label>
-      <label class="field row"><input type="checkbox" id="sAuto" /> Ajustar a qualidade sozinho</label>
-      <label class="field row"><input type="checkbox" id="sFps" /> Mostrar imagens por segundo</label>
+      <div class="toggles"><label class="field row"><input type="checkbox" id="sAuto" /> Ajustar a qualidade sozinho</label>
+      <label class="field row"><input type="checkbox" id="sFps" /> Mostrar imagens por segundo</label></div>
       <button class="btn" id="sFull">Ecrã inteiro</button>
     </div>
     <div data-s="sound" class="two hidden">
       <label class="field"><span>Volume <output id="sVolumeV"></output></span><input type="range" id="sVolume" min="0" max="1" step="0.05" /></label>
-      <label class="field row"><input type="checkbox" id="sUiSounds" /> Sons dos botões e do chat</label>
+      <div class="toggles"><label class="field row"><input type="checkbox" id="sUiSounds" /> Sons dos botões e do chat</label></div>
     </div>
     <div data-s="online" class="two hidden">
       <label class="field">Mensagens do adversário<select id="sChat"><option value="all">Mostrar tudo</option><option value="quick">Só emojis e frases rápidas</option><option value="off">Não mostrar</option></select></label>
@@ -145,7 +148,8 @@
       <p class="note desk">No jogo: <kbd>T</kbd> abre o chat, <kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd> manda um emoji rápido.</p>
     </div>
     <div data-s="about" class="hidden">
-      <p class="credits">Cidades: © colaboradores do OpenStreetMap (ODbL, openstreetmap.org/copyright) · Relevo: Terrain Tiles (AWS Open Data) · Imagem de satélite: Sentinel-2 cloudless – s2maps.eu, de EOX IT Services GmbH (contém dados Copernicus Sentinel modificados de 2016 e 2017), CC BY 4.0 · Mobiliário, plantas, céus e materiais: Poly Haven (CC0) · Personagens: MakeHuman (CC0) · Movimentos: CMU Graphics Lab Motion Capture Database · Letra: Archivo (OFL)</p>
+      <div class="about"><i class="logo-mark"></i><div><div class="wordmark small">Skyline <b>Pool</b></div><span id="aVer"></span></div></div>
+      <h3>Créditos</h3><p class="credits">Cidades: © colaboradores do OpenStreetMap (ODbL, openstreetmap.org/copyright) · Relevo: Terrain Tiles (AWS Open Data) · Imagem de satélite: Sentinel-2 cloudless – s2maps.eu, de EOX IT Services GmbH (contém dados Copernicus Sentinel modificados de 2016 e 2017), CC BY 4.0 · Mobiliário, plantas, céus e materiais: Poly Haven (CC0) · Personagens: MakeHuman (CC0) · Movimentos: CMU Graphics Lab Motion Capture Database · Letra: Archivo (OFL)</p>
     </div>
     <div class="actions"><button class="btn primary" id="sClose">Guardar</button></div>
   </div></div>
@@ -223,6 +227,7 @@
     <div class="end-badge" id="endBadge"><i class="ic" data-ic="trophy"></i></div>
     <h2 id="endTitle"></h2><p id="endReason"></p>
     <div class="end-rewards" id="endRewards"></div>
+    <div class="end-level hidden" id="endLevel"><div class="lvl-line"><b id="endLvl"></b><span id="endNext"></span></div><i class="xp wide"><i id="endXp"></i></i></div>
     <dl class="facts" id="endStats"></dl>
     <div class="actions"><button class="btn" id="btnMenu"><i class="ic" data-ic="home"></i>Menu</button><button class="btn primary" id="btnAgain"><i class="ic" data-ic="again"></i>Jogar outra vez</button></div>
   </div></div>
