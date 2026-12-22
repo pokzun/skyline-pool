@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: ws: wss: https: http://localhost:*;" />
   <title>Skyline Pool</title>
-  <script type="module" crossorigin src="./assets/index-BlCt4V94.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BqmDW6Tt.css">
+  <script type="module" crossorigin src="./assets/index-DcBoatFX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BjxWYiTp.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -27,6 +27,7 @@
       <nav class="tabs" id="tabs"><button data-tab="play" class="on">Jogar</button><button data-tab="custom">Personalizar</button><button data-tab="profile">Perfil</button></nav>
       <div class="top-right">
         <div class="lvl-chip" id="profileChip"><b id="pLevel">1</b><span><em id="pName">Jogador</em><i class="xp"><i id="pXp"></i></i></span></div>
+        <button class="btn small icon-btn" id="btnSocial" title="Amigos e quem está online"><i class="ic" data-ic="users"></i><span>Amigos</span><b class="badge hidden" id="socialBadge"></b></button>
         <div class="money"><span class="coin"></span><b id="pCoins">0</b></div>
         <button class="btn small icon-btn only" id="btnFull" title="Ecrã inteiro"><i class="ic" data-ic="expand"></i></button>
         <button class="btn small icon-btn" id="btnSettings" title="Definições"><i class="ic" data-ic="sliders"></i><span>Definições</span></button>
@@ -92,6 +93,23 @@
     </div>
     <button class="btn ghost" id="mmCancel">Cancelar</button>
   </div></div>
+
+  <!-- AMIGOS -->
+  <div id="social" class="modal hidden"><div class="card wide social">
+    <div class="pane-head"><h2>Amigos</h2><span class="soc-count" id="socCount"></span></div>
+    <nav class="subtabs" id="socTabs"><button data-s="friends" class="on">Os teus amigos <b id="socFriendsN"></b></button><button data-s="online">Online agora <b id="socOnlineN"></b></button></nav>
+    <div class="soc-add"><span class="user-row"><span class="at">@</span><input id="socAdd" maxlength="17" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nome do teu amigo" /><button class="btn small primary" id="socAddGo">Adicionar</button></span></div>
+    <p class="user-hint" id="socHint"></p>
+    <div class="soc-list" id="socList"></div>
+    <button class="btn ghost" id="socClose">Fechar</button>
+  </div></div>
+  <div id="person" class="modal hidden"><div class="card person-card">
+    <div id="psFace"></div><h2 id="psName"></h2>
+    <dl class="ps-facts" id="psFacts"></dl>
+    <div class="ps-acts" id="psActs"></div>
+    <button class="btn ghost" id="psClose">Fechar</button>
+  </div></div>
+  <div id="chIn" class="ch-in hidden"><span id="chFace"></span><span class="ch-txt"><b id="chWho"></b><small id="chWhere"></small></span><button class="btn small primary" id="chYes">Aceitar</button><button class="btn small ghost" id="chNo">Recusar</button><i class="ch-bar" id="chBar"></i></div>
 
   <!-- DEFINIÇÕES -->
   <div id="settings" class="modal hidden"><div class="card wide settings">
