@@ -163,7 +163,7 @@ kbd { font: 650 13px/1 Archivo, system-ui; padding: 4px 7px; border-radius: 6px;
 /* descarregar */
 .dl { background: radial-gradient(80% 60% at 50% 0%, rgba(47,123,255,.14), transparent 70%), linear-gradient(180deg, var(--ink-2), #0b0d11); border-top: 1px solid var(--line); }
 .dl .head { text-align: center; } .dl h2, .dl .sub { margin-inline: auto; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 48px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
 .card { background: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 16px; }
 .card h3 { font-size: 24px; display: flex; align-items: center; gap: 12px; } .card h3 svg { width: 26px; height: 26px; }
 .card .req { color: var(--dim); font-size: 15px; }
@@ -187,6 +187,7 @@ footer p + p { margin-top: 10px; }
   .about, .online, .custom { grid-template-columns: 1fr; gap: 40px; }
   .stats ul { grid-template-columns: repeat(3, 1fr); } .stats li:nth-child(4) { border-left: 0; } .stats li:nth-child(n+4) { border-top: 1px solid var(--line); }
   .places { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
 }
 @media (max-width: 720px) {
   section { padding: 76px 0; }
@@ -217,14 +218,14 @@ footer p + p { margin-top: 10px; }
       <a class="btn primary" href="#descarregar">Descarregar grátis</a>
       <a class="btn line" href="#jogo">Conhecer o jogo</a>
     </div>
-    <p class="fine">Mac e Windows · versão <span class="ver">0.4.1</span> · sem anúncios</p>
+    <p class="fine">Mac, Windows e Android · versão <span class="ver">0.4.1</span> · sem anúncios</p>
   </div>
 </section>
 
 <div class="stats"><div class="wrap"><ul>
+  <li><b>3</b>plataformas</li>
   <li><b>9</b>locais</li>
   <li><b>7</b>cidades</li>
-  <li><b>3</b>modos de jogo</li>
   <li><b>21</b>cores de pano</li>
   <li><b>12</b>conjuntos de bolas</li>
   <li><b>18</b>tacos</li>
@@ -395,6 +396,7 @@ footer p + p { margin-top: 10px; }
   <h2>Perguntas frequentes.</h2>
   <div class="faq">
     <details><summary>O jogo é mesmo grátis?</summary><p>Sim. Não há anúncios nem compras dentro do jogo. As moedas ganham-se a jogar e servem só para entrar nos locais.</p></details>
+    <details><summary>Dá para jogar no telemóvel?</summary><p>Sim, no Android. Descarrega a APK na secção Descarregar. No telemóvel o jogo começa em qualidade Baixa e com menos gente à volta da mesa, para correr bem. Joga-se com o dedo, e o botão voltar faz pausa. Online, joga-se contra quem está no computador.</p></details>
     <details><summary>Em que computadores funciona?</summary><p>Mac com macOS 12 ou mais recente (há versão para Apple M1 e posteriores e outra para Intel) e Windows 10 ou 11, de 64 bits. Ocupa cerca de 250 MB.</p></details>
     <details><summary>Preciso de internet para jogar?</summary><p>Só para o modo Online. A carreira e o treino funcionam sem ligação. Se o servidor estiver parado há algum tempo, a primeira ligação pode demorar até um minuto.</p></details>
     <details><summary>Como ponho o jogo em ecrã inteiro?</summary><p>Carrega no botão de ecrã inteiro ao lado das Definições, ou em F11, Alt+Enter ou Ctrl+F (Cmd+F no Mac). Também está no menu de pausa.</p></details>
@@ -436,6 +438,17 @@ footer p + p { margin-top: 10px; }
         <li>Segue os passos do instalador.</li>
       </ol></details>
     </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3>
+      <a class="btn primary" data-dl="android" href="#">Descarregar para Android <small>APK</small></a>
+      <p class="alt">Para telemóveis e tablets. Joga deitado, em ecrã inteiro, com o dedo.</p>
+      <p class="req">Android 7 ou mais recente. Recomendado: telemóvel dos últimos 4 anos.</p>
+      <details><summary>Como instalar pela primeira vez</summary><ol>
+        <li>Descarrega o ficheiro no telemóvel e abre-o.</li>
+        <li>Se o Android pedir, deixa o navegador ou os Ficheiros <b>instalar apps desconhecidas</b>.</li>
+        <li>Carrega em <b>Instalar</b>. Se aparecer um aviso do Play Protect, carrega em <b>Instalar mesmo assim</b>.</li>
+      </ol></details>
+    </div>
   </div>
   <p class="note">Versão <span class="ver">0.4.1</span> · cerca de 250 MB · <a href="https://github.com/pokzun/skyline-pool/releases">todas as versões</a></p>
 </div></section>
@@ -453,10 +466,10 @@ footer p + p { margin-top: 10px; }
 <script>
 // ficheiros na última versão publicada no GitHub
 const BASE = 'https://github.com/pokzun/skyline-pool/releases/latest/download/';
-const FILES = { mac: 'Skyline-Pool-Mac.dmg', intel: 'Skyline-Pool-Mac-Intel.dmg', win: 'Skyline-Pool-Windows.exe' };
+const FILES = { mac: 'Skyline-Pool-Mac.dmg', intel: 'Skyline-Pool-Mac-Intel.dmg', win: 'Skyline-Pool-Windows.exe', android: 'Skyline-Pool-Android.apk' };
 for (const a of document.querySelectorAll('[data-dl]')) a.href = BASE + FILES[a.dataset.dl];
 // quem visita em Windows vê o Windows primeiro
-if (/Windows/i.test(navigator.userAgent)) { const c = document.querySelector('.cards'); c.prepend(c.lastElementChild); }
+{ const c = document.querySelector('.cards'), ua = navigator.userAgent, k = /Android/i.test(ua) ? 2 : /Windows/i.test(ua) ? 1 : 0; if (k) c.prepend(c.children[k]); }
 
 // topo com fundo depois de sair da abertura
 const header = document.querySelector('header');
