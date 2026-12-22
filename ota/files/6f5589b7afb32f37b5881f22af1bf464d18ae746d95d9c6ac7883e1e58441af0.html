@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: ws: wss: https: http://localhost:*;" />
   <title>Skyline Pool</title>
-  <script type="module" crossorigin src="./assets/index-BWQeNCYC.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BflKLcny.css">
+  <script type="module" crossorigin src="./assets/index-jgCF4FGI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Be0tX8UE.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -183,9 +183,9 @@
   <!-- JOGO -->
   <div id="hud" class="hidden">
     <div class="score">
-      <div class="side" id="p0"><div class="who"><b class="pc-name"></b><span class="pc-group"></span></div><div class="pc-balls"></div><i class="clock"><i></i></i></div>
+      <div class="side" id="p0"><span class="pc-face"></span><div class="who"><b class="pc-name"></b><span class="pc-group"></span></div><div class="pc-balls"></div><i class="clock"><i></i></i></div>
       <div class="pot"><b id="potAmt"></b><small id="potVenue"></small></div>
-      <div class="side right" id="p1"><div class="who"><b class="pc-name"></b><span class="pc-group"></span></div><div class="pc-balls"></div><i class="clock"><i></i></i></div>
+      <div class="side right" id="p1"><span class="pc-face"></span><div class="who"><b class="pc-name"></b><span class="pc-group"></span></div><div class="pc-balls"></div><i class="clock"><i></i></i></div>
     </div>
     <div class="result" id="result"></div>
     <div class="banner" id="banner"></div>
@@ -193,7 +193,7 @@
     <div class="tray none" id="tray"><small>Já entraram <b id="trayN"></b></small><div id="pocketedTray"></div></div>
     <div id="pops"></div>
     <div class="bars"><i></i><i></i><span><span class="desk">Clica</span><span class="touch">Toca</span> para saltar o filme</span></div>
-    <div class="roam-bar" id="roam"><div><b id="roamText"></b><b id="roamTime"></b><button class="btn small primary" id="roamBack"></button></div><p id="roamKeys"></p></div>
+    <div class="roam-bar" id="roam"><div><i class="ic" id="roamIcon"></i><b id="roamText"></b><b id="roamTime"></b><button class="btn small primary" id="roamBack"></button></div><p id="roamKeys"></p></div>
     <div class="hint" id="hint"></div>
     <div class="power" id="power"><b id="powerPct"></b><div class="power-track"><div class="power-fill" id="powerFill"></div><div class="power-zone" id="powerZone"></div><div class="power-cue" id="powerCue"></div></div><small>Força</small></div>
     <div class="spin" id="spin"><div class="spin-ball" id="spinBall"><div class="spin-dot" id="spinDot"></div></div><small>Efeito</small></div>
@@ -207,7 +207,12 @@
       </div>
       <button class="btn small chat-btn" id="btnChat" title="Chat (tecla T)"><i class="ic" data-ic="chat"></i>Chat <kbd>T</kbd></button>
     </div>
-    <div class="hud-buttons"><button class="btn small" id="btnWalk" title="Passear pelo local (tecla F)">Passear</button><button class="btn small" id="btnDrone" title="Drone (tecla C)">Drone</button><button class="btn small" id="btnView" title="Tecla V">Vista</button><button class="btn small" id="btnPause" title="Esc">Pausa</button></div>
+    <div class="hud-buttons">
+      <button class="hb" id="btnWalk" title="Passear pelo local (tecla F)"><i class="ic" data-ic="walk"></i><span>Passear</span><kbd>F</kbd></button>
+      <button class="hb" id="btnDrone" title="Drone (tecla C)"><i class="ic" data-ic="drone"></i><span>Drone</span><kbd>C</kbd></button>
+      <button class="hb" id="btnView" title="Mudar a vista (tecla V)"><i class="ic" data-ic="camera"></i><span id="viewName">Vista</span><kbd>V</kbd></button>
+      <button class="hb only" id="btnPause" title="Pausa (Esc)" aria-label="Pausa"><i class="ic" data-ic="pause"></i></button>
+    </div>
   </div>
   <div class="toasts" id="toasts"></div>
   <div class="fps hidden" id="fps"></div>
