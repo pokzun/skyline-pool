@@ -3,481 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skyline Pool · Bilhar 3D nas cidades a sério</title>
-<meta name="description" content="Skyline Pool é um jogo de bilhar 8-ball em 3D, em terraços e bares de Lisboa, Porto, Miami, Nova Iorque e Dubai. Carreira, treino e online com amigos. Grátis para Mac e Windows.">
+<title>Skyline Pool · Bilhar 8-ball em 3D para Mac, Windows e Android</title>
+<meta name="description" content="Skyline Pool é um jogo de bilhar 8-ball em 3D, em terraços e bares de Lisboa, Porto, Miami, Nova Iorque e Dubai. Carreira, treino e online com amigos. Grátis para Mac, Windows e Android.">
 <meta property="og:title" content="Skyline Pool">
-<meta property="og:description" content="Bilhar 3D em terraços e bares de cidades reais. Grátis para Mac e Windows.">
+<meta property="og:description" content="Bilhar 3D em terraços e bares de cidades reais. Grátis para Mac, Windows e Android.">
 <meta property="og:image" content="img/partilha.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { --ink: #07080a; --ink-2: #0e1015; --ink-3: #1a1e25; --ink-4: #262b34; --line: rgba(190,200,214,.12); --cream: #e9ecf1; --dim: #98a1ae; --blue: #2f7bff; --blue-2: #1a5fe0; --sky: #9cc4ff; --silver: linear-gradient(180deg, #fbfcfd 0%, #d9dee5 46%, #b3bbc6 100%); --r: 10px; --w: 1180px; }
+:root { --bg: #0b0d10; --s1: #111419; --s2: #1a1f26; --s3: #252c36; --line: rgba(196,208,224,.12); --line-2: rgba(196,208,224,.24); --cream: #eceff3; --dim: #a3adba; --blue: #2468e5; --blue-h: #3a7af0; --blue-t: #86b3ff; --gold: #e8bd62; --r: 6px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--ink); color: var(--cream); font: 500 17px/1.6 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 76px; }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-ul, ol { list-style: none; }
-.wrap { width: min(var(--w), 100% - 48px); margin-inline: auto; }
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: var(--r); background: var(--ink-3); color: var(--cream); font-weight: 680; text-decoration: none; border: 0; font: inherit; font-weight: 680; cursor: pointer; transition: background .15s, transform .15s; }
-.btn:hover { background: var(--ink-4); } .btn:active { transform: scale(.98); }
-.btn.primary { background: var(--silver); color: #07080a; box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(0,0,0,.4); } .btn.primary:hover { background: linear-gradient(180deg, #fff 0%, #e6eaef 46%, #c3cad4 100%); }
-.btn.blue { background: linear-gradient(180deg, #4a95ff, var(--blue-2)); color: #fff; } .btn.blue:hover { background: linear-gradient(180deg, #62a4ff, #2a6ff0); }
-.btn.line { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); backdrop-filter: blur(6px); } .btn.line:hover { background: rgba(255,255,255,.12); }
-.btn.sm { height: 40px; padding: 0 16px; font-size: 15px; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.btn svg { width: 20px; height: 20px; flex: none; }
-.btn small { font-weight: 550; opacity: .62; font-size: 14px; }
-.grad, h1, h2 { background: linear-gradient(180deg, #ffffff 0%, #e2e6ec 45%, #a3acb9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* topo */
-header { position: fixed; inset: 0 0 auto; z-index: 10; transition: background .25s, box-shadow .25s; }
-header.solid { background: rgba(7,8,10,.82); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
-header .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 850; font-stretch: 125%; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; margin-right: auto; }
-.logo img { width: 34px; height: 34px; filter: drop-shadow(0 0 10px rgba(47,123,255,.35)); }
-.logo b { -webkit-text-fill-color: var(--blue); }
-header nav { display: flex; gap: 22px; font-weight: 600; font-size: 15px; } header nav a { text-decoration: none; opacity: .78; } header nav a:hover { opacity: 1; }
-
-/* abertura */
-.hero { position: relative; min-height: min(100svh, 920px); display: flex; align-items: flex-end; padding: 140px 0 80px; overflow: hidden; }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,10,.9) 0%, rgba(7,8,10,.6) 38%, rgba(7,8,10,0) 66%), linear-gradient(180deg, rgba(7,8,10,.6) 0%, rgba(7,8,10,0) 22%, rgba(7,8,10,0) 55%, rgba(7,8,10,.9) 88%, var(--ink) 100%); }
-.hero .wrap { position: relative; z-index: 1; }
-.eyebrow { color: var(--sky); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; }
-h1 { font-size: clamp(46px, 8vw, 108px); line-height: .92; font-weight: 850; font-stretch: 112%; letter-spacing: -.02em; margin: 14px 0 20px; max-width: 11ch; }
-.lead { font-size: clamp(18px, 2vw, 21px); max-width: 34em; color: #d5dae2; }
-.get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.fine { margin-top: 14px; font-size: 14px; color: var(--dim); }
-
-/* números */
-.stats { border-block: 1px solid var(--line); background: var(--ink-2); }
-.stats ul { display: grid; grid-template-columns: repeat(6, 1fr); }
-.stats li { padding: 26px 8px; text-align: center; color: var(--dim); font-size: 14px; }
-.stats li + li { border-left: 1px solid var(--line); }
-.stats b { display: block; font-size: 34px; line-height: 1.1; font-weight: 820; font-stretch: 110%; color: var(--cream); }
-
-section { padding: 104px 0; }
-h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.04; font-weight: 820; font-stretch: 108%; letter-spacing: -.01em; max-width: 18ch; margin-top: 10px; }
-h3 { font-size: 20px; font-weight: 760; line-height: 1.25; }
-.sub { color: var(--dim); max-width: 38em; margin-top: 16px; font-size: 18px; }
-.alt-bg { background: linear-gradient(180deg, var(--ink-2), var(--ink)); }
-.shot { border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px var(--line); background: var(--ink-2); }
-.shot img { width: 100%; }
-
-/* sobre */
-.about { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
-.about p + p { margin-top: 16px; }
-.about .txt p { color: #c4cad3; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 72px; counter-reset: s; }
-.steps li { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
-.steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--silver); color: #07080a; font-weight: 820; margin-bottom: 16px; }
-.steps p, .modes p, .feats p { color: var(--dim); margin-top: 6px; }
-.rules { margin-top: 20px; color: var(--dim); font-size: 15px; max-width: 60em; }
-.rules b { color: var(--cream); }
-
-/* modos */
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
-.modes article { position: relative; background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 30px; overflow: hidden; }
-.modes article::after { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--blue), var(--sky)); }
-.ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(47,123,255,.14); color: var(--sky); margin-bottom: 18px; }
-.ico svg { width: 22px; height: 22px; }
-.modes ul { margin-top: 16px; display: grid; gap: 8px; font-size: 15px; color: #c4cad3; }
-.modes ul li { padding-left: 20px; position: relative; } .modes ul li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
-
-/* locais */
-.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
-.legend { display: flex; gap: 8px; flex-wrap: wrap; }
-.legend span { padding: 6px 12px; border-radius: 99px; background: var(--ink-3); font-size: 14px; font-weight: 600; color: #c4cad3; }
-.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
-.places figure { position: relative; border-radius: 14px; overflow: hidden; background: var(--ink-2); aspect-ratio: 4 / 3; }
-.places img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.places figure:hover img { transform: scale(1.04); }
-.places figcaption { position: absolute; inset: auto 0 0; padding: 48px 18px 16px; background: linear-gradient(transparent, rgba(5,6,8,.92)); font-weight: 720; font-size: 18px; }
-.places figcaption span { display: block; font-weight: 550; font-size: 14px; color: #b7bfca; }
-.places .n { position: absolute; top: 12px; left: 12px; height: 26px; min-width: 26px; padding: 0 8px; border-radius: 99px; background: rgba(7,8,10,.72); backdrop-filter: blur(6px); display: grid; place-items: center; font-size: 13px; font-weight: 720; }
-.places .tag { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(7,8,10,.72); backdrop-filter: blur(6px); font-size: 13px; font-weight: 600; color: #d5dae2; }
-.note { margin-top: 22px; color: var(--dim); font-size: 15px; max-width: 52em; }
-
-/* personalizar */
-.custom { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: start; margin-top: 48px; }
-.tabs { display: grid; gap: 10px; }
-.tab { text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; color: var(--cream); font: inherit; cursor: pointer; transition: background .15s, border-color .15s; }
-.tab:hover { background: var(--ink-2); }
-.tab[aria-selected="true"] { background: var(--ink-3); border-color: rgba(47,123,255,.6); box-shadow: inset 3px 0 0 var(--blue); }
-.tab h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 19px; }
-.tab h3 small { font-size: 14px; font-weight: 650; color: var(--sky); white-space: nowrap; }
-.tab p { color: var(--dim); font-size: 15px; margin-top: 6px; }
-.panel[hidden] { display: none; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.chips span { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); font-size: 14px; color: #c4cad3; }
-
-/* online */
-.online { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
-.list { display: grid; gap: 22px; margin-top: 30px; }
-.list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
-.list .ico { margin: 0; }
-.list p { color: var(--dim); font-size: 15px; margin-top: 2px; }
-.keys { margin-top: 26px; font-size: 15px; color: var(--dim); }
-kbd { font: 650 13px/1 Archivo, system-ui; padding: 4px 7px; border-radius: 6px; background: var(--ink-3); box-shadow: inset 0 -2px 0 rgba(0,0,0,.4); color: var(--cream); }
-
-/* mais */
-.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 44px; margin-top: 52px; }
-.feats h3 { font-size: 19px; }
-.feats b { display: block; width: 34px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--sky)); margin-bottom: 16px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; }
-.pair .shot { aspect-ratio: 16 / 10; } .pair .shot img { height: 100%; object-fit: cover; }
-.pair figcaption { margin-top: 12px; color: var(--dim); font-size: 14px; }
-
-/* controlos */
-.ctl { margin-top: 44px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.ctl table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.ctl th, .ctl td { text-align: left; padding: 13px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.ctl tr:last-child td { border-bottom: 0; }
-.ctl th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); background: var(--ink-2); font-weight: 700; }
-.ctl td:first-child { font-weight: 650; width: 30%; }
-.ctl td:last-child { color: #c4cad3; }
-
-/* novidades */
-.log { margin-top: 44px; display: grid; gap: 0; border-left: 2px solid var(--ink-3); margin-left: 8px; }
-.log li { position: relative; padding: 0 0 34px 32px; }
-.log li::before { content: ''; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink-3); box-shadow: 0 0 0 4px var(--ink); }
-.log li:first-child::before { background: var(--blue); }
-.log h3 { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-.log time { font-size: 14px; color: var(--dim); font-weight: 550; }
-.log p { color: #c4cad3; margin-top: 6px; max-width: 46em; }
-.new { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; background: var(--blue); color: #fff; padding: 3px 8px; border-radius: 6px; }
-
-/* perguntas */
-.faq { margin-top: 40px; border-top: 1px solid var(--line); max-width: 860px; }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 680; font-size: 18px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; color: var(--blue); font-size: 26px; line-height: .9; font-weight: 500; }
-.faq details[open] summary::after { content: '−'; }
-.faq details p { color: #c4cad3; padding: 0 0 22px; max-width: 46em; }
-
-/* descarregar */
-.dl { background: radial-gradient(80% 60% at 50% 0%, rgba(47,123,255,.14), transparent 70%), linear-gradient(180deg, var(--ink-2), #0b0d11); border-top: 1px solid var(--line); }
-.dl .head { text-align: center; } .dl h2, .dl .sub { margin-inline: auto; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
-.card { background: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 16px; }
-.card h3 { font-size: 24px; display: flex; align-items: center; gap: 12px; } .card h3 svg { width: 26px; height: 26px; }
-.card .req { color: var(--dim); font-size: 15px; }
-.card .btn { height: auto; min-height: 56px; padding: 12px 24px; flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
-.card .alt { font-size: 15px; color: var(--dim); } .card .alt a { color: var(--cream); }
-.card details { border-top: 1px solid var(--ink-3); padding-top: 14px; }
-.card summary { cursor: pointer; font-weight: 650; font-size: 15px; list-style: none; display: flex; justify-content: space-between; } .card summary::-webkit-details-marker { display: none; }
-.card summary::after { content: '+'; color: var(--blue); font-size: 20px; line-height: 1; } .card details[open] summary::after { content: '−'; }
-.card details ol { list-style: decimal; margin: 12px 0 0 20px; color: #c4cad3; font-size: 15px; display: grid; gap: 6px; }
-.dl .note { margin-inline: auto; text-align: center; }
-
-footer { padding: 56px 0 64px; color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); }
-footer .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
-footer .logo { color: var(--cream); font-size: 17px; margin: 0; }
-footer nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; } footer nav a { text-decoration: none; } footer nav a:hover { color: var(--cream); }
-footer p { max-width: 70em; line-height: 1.6; }
-footer p + p { margin-top: 10px; }
-
-@media (max-width: 1020px) {
-  header nav { display: none; }
-  .about, .online, .custom { grid-template-columns: 1fr; gap: 40px; }
-  .stats ul { grid-template-columns: repeat(3, 1fr); } .stats li:nth-child(4) { border-left: 0; } .stats li:nth-child(n+4) { border-top: 1px solid var(--line); }
-  .places { grid-template-columns: 1fr 1fr; }
-  .cards { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
-}
-@media (max-width: 720px) {
-  section { padding: 76px 0; }
-  .steps, .modes, .feats, .cards, .pair, .places { grid-template-columns: 1fr; }
-  .ctl td:first-child { width: auto; }
-  .logo { font-size: 15px; white-space: nowrap; } .logo img { width: 30px; height: 30px; }
-  .hero { align-items: flex-end; min-height: 100svh; } .hero > img { object-position: 62% 30%; }
-  .hero::after { background: linear-gradient(180deg, rgba(7,8,10,.5) 0%, rgba(7,8,10,.15) 22%, rgba(7,8,10,.82) 50%, var(--ink) 100%); }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+html { background: var(--bg); color: var(--cream); font: 450 16px/1.6 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 84px; }
+img { display: block; max-width: 100%; height: auto; } a { color: inherit; } ul, ol { list-style: none; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+:focus-visible { outline: 2px solid #3d8bff; outline-offset: 3px; }
+h1, h2 { font-weight: 700; font-stretch: 104%; letter-spacing: -.015em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.6vw, 56px); } h2 { font-size: clamp(26px, 2.8vw, 34px); } h3 { font-size: 16px; font-weight: 650; line-height: 1.35; }
+p { text-wrap: pretty; } .dim { color: var(--dim); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--s2); font: inherit; font-weight: 600; color: var(--cream); text-decoration: none; cursor: pointer; transition: background .12s; } .btn:hover { background: var(--s3); } .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; } .btn.primary:hover { background: var(--blue-h); } .btn.sm { height: 38px; padding: 0 16px; font-size: 15px; }
+header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); } header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 750; font-stretch: 112%; font-size: 17px; text-decoration: none; white-space: nowrap; } .logo img { width: 30px; height: 30px; } .logo b { font-weight: inherit; color: var(--blue-t); }
+nav { display: flex; gap: 24px; font-size: 15px; } nav a { color: var(--dim); text-decoration: none; } nav a:hover { color: var(--cream); }
+.hero { padding: 64px 0 0; } .hero .top { display: grid; grid-template-columns: 7fr 5fr; gap: 28px 64px; align-items: end; } .hero p { font-size: 18px; color: #cdd4dd; } .get { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } .hero .fine { font-size: 14px; color: var(--dim); margin-top: 14px; }
+.hero > .wrap > img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 45%; margin-top: 44px; border-radius: 8px 8px 0 0; }
+.spec { border: 1px solid var(--line); border-radius: 0 0 8px 8px; background: var(--s1); display: grid; grid-template-columns: repeat(4, 1fr); } .spec div { padding: 18px 22px; } .spec div + div { border-left: 1px solid var(--line); } dt { color: var(--dim); font-size: 14px; } .spec dd { font-weight: 600; }
+section { padding: 88px 0 0; } .intro { max-width: 68ch; } .intro p { margin-top: 12px; color: #cdd4dd; }
+.shot { width: 100%; border: 1px solid var(--line-2); border-radius: 8px; }
+.split { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; } .split.rev { grid-template-columns: 8fr 4fr; }
+.facts { margin-top: 22px; border-top: 1px solid var(--line); } .facts div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); } .facts dt { font-size: 15px; } .facts dd { text-align: right; font-weight: 550; font-size: 15px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid var(--line); } .three > li { padding: 22px 28px 0; } .three > li:first-child { padding-left: 0; } .three > li + li { border-left: 1px solid var(--line); } .three p { color: var(--dim); margin-top: 4px; font-size: 15px; }
+.tw { overflow-x: auto; margin-top: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--s1); } table { width: 100%; border-collapse: collapse; font-size: 15px; } table { min-width: 680px; } th, td { text-align: left; padding: 13px 20px; border-bottom: 1px solid var(--line); vertical-align: top; } tr:last-child > * { border-bottom: 0; } thead th { font-weight: 650; white-space: nowrap; } tbody th { font-weight: 450; color: var(--dim); white-space: nowrap; } .modes td, .modes thead th { border-left: 1px solid var(--line); width: 22%; } .modes thead th:first-child { border-left: 0; width: auto; }
+.filter { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 26px; border-bottom: 1px solid var(--line); } .filter button { height: 42px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--dim); font: inherit; font-weight: 600; cursor: pointer; } .filter button:hover { color: var(--cream); } .filter button[aria-pressed=true], .filter button[aria-selected=true] { color: var(--cream); border-color: #3d8bff; } .filter small { font-weight: 450; margin-left: 5px; }
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 24px; margin-top: 28px; } .places li[hidden] { display: none; } .places img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); } .places h3 { margin-top: 12px; font-size: 17px; } .places p { color: var(--dim); font-size: 14px; } .places dl { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .places dt { font-size: 12px; } .places dd { font-size: 14px; font-weight: 600; }
+.note { margin-top: 24px; color: var(--dim); font-size: 15px; max-width: 72ch; }
+.panels { margin-top: 24px; } .panel { display: grid; grid-template-columns: 8fr 4fr; gap: 56px; } .panel[hidden] { display: none; } .panel .facts { margin-top: 0; } .names { margin-top: 16px; color: var(--dim); font-size: 15px; }
+.rows { margin-top: 22px; border-top: 1px solid var(--line); } .rows li { padding: 14px 0; border-bottom: 1px solid var(--line); } .rows p { color: var(--dim); font-size: 15px; }
+kbd { font: 600 13px/1 Archivo, system-ui; padding: 3px 7px; border-radius: 3px; background: var(--s2); border: 1px solid var(--line-2); }
+.log { margin-top: 28px; } .log li, .more li { display: grid; grid-template-columns: 220px 1fr; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line); } .log time, .more time { display: block; font-size: 14px; font-weight: 450; color: var(--dim); } .log p, .more p { color: #cdd4dd; font-size: 15px; max-width: 74ch; } .new { color: var(--gold); font-size: 13px; font-weight: 600; margin-left: 6px; } .more > summary { padding: 16px 0; border-block: 1px solid var(--line); cursor: pointer; font-weight: 600; color: var(--blue-t); } .more ol li:first-child { border-top: 0; }
+.faq { margin-top: 24px; border-top: 1px solid var(--line); } .faq details { border-bottom: 1px solid var(--line); } .faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; font-weight: 600; cursor: pointer; list-style: none; } .faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: '+'; color: var(--dim); font-weight: 450; font-size: 20px; line-height: 1.2; } .faq details[open] summary::after { content: '−'; } .faq details p { color: #cdd4dd; padding: 0 40px 18px 0; max-width: 74ch; }
+.dls { margin-top: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--s1); } .dls > li { display: grid; grid-template-columns: 200px 1fr auto; gap: 8px 32px; align-items: center; padding: 22px 24px; } .dls > li + li { border-top: 1px solid var(--line); } .dls h3 { display: flex; align-items: center; gap: 12px; font-size: 19px; } .dls h3 svg { width: 24px; height: 24px; } .dls p { color: var(--dim); font-size: 15px; } .dls .btn { min-width: 210px; } .dls details { grid-column: 2 / -1; font-size: 15px; } .dls summary { cursor: pointer; color: var(--blue-t); width: fit-content; } .dls details ol { list-style: decimal; margin: 10px 0 4px 20px; color: #cdd4dd; display: grid; gap: 4px; }
+footer { margin-top: 96px; padding: 36px 0 56px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; } footer .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; } footer .logo { color: var(--cream); margin: 0; } footer nav { flex-wrap: wrap; gap: 8px 20px; font-size: 14px; } footer p + p { margin-top: 10px; }
+@media (max-width: 1000px) { header nav { display: none; } .hero .top, .split, .split.rev, .panel { grid-template-columns: minmax(0, 1fr); gap: 28px; } .places { grid-template-columns: 1fr 1fr; } .spec { grid-template-columns: 1fr 1fr; } .spec div:nth-child(3) { border-left: 0; } .spec div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 720px) { .wrap { width: calc(100% - 32px); } section { padding-top: 64px; } .hero { padding-top: 36px; } .hero > .wrap > img { aspect-ratio: 4 / 3; margin-top: 30px; } .three { grid-template-columns: 1fr; } .three > li, .three > li:first-child { padding: 16px 0; } .three > li + li { border-left: 0; border-top: 1px solid var(--line); } .places { grid-template-columns: 1fr; } .log li, .more li { grid-template-columns: 1fr; } .dls > li { grid-template-columns: 1fr; padding: 20px; } .dls details { grid-column: 1; } .dls .btn { width: 100%; } .spec div { padding: 14px 16px; } .filter { gap: 6px 20px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#"><img src="img/logo.svg" alt=""><span class="grad">Skyline <b>Pool</b></span></a>
-  <nav aria-label="Secções"><a href="#jogo">O jogo</a><a href="#modos">Modos</a><a href="#locais">Locais</a><a href="#personalizar">Personalizar</a><a href="#online">Online</a><a href="#perguntas">Perguntas</a></nav>
-  <a class="btn blue sm" href="#descarregar">Descarregar</a>
+  <a class="logo" href="#"><img src="img/logo.svg" alt=""><span>Skyline <b>Pool</b></span></a>
+  <nav aria-label="Secções"><a href="#jogo">O jogo</a><a href="#modos">Modos</a><a href="#locais">Locais</a><a href="#personalizar">Personalizar</a><a href="#online">Online</a><a href="#novidades">Novidades</a><a href="#perguntas">Perguntas</a></nav>
+  <a class="btn primary sm" href="#descarregar">Descarregar</a>
 </div></header>
-
 <main>
-<section class="hero">
-  <img src="img/oriente.webp" srcset="img/oriente-s.webp 1200w, img/oriente.webp 2400w" sizes="100vw" alt="Mesa de bilhar num terraço do Parque das Nações ao pôr do sol, com a Torre Vasco da Gama e o Tejo ao fundo">
-  <div class="wrap">
-    <p class="eyebrow">Bilhar 8-ball em 3D</p>
-    <h1>A tua mesa, com a cidade aos pés.</h1>
-    <p class="lead">O Skyline Pool é um jogo de bilhar em terraços e bares de Lisboa, Porto, Miami, Nova Iorque e Dubai, feitos a partir de mapas verdadeiros e cheios de gente. Joga contra o computador, treina sozinho ou desafia amigos online.</p>
-    <div class="get">
-      <a class="btn primary" href="#descarregar">Descarregar grátis</a>
-      <a class="btn line" href="#jogo">Conhecer o jogo</a>
-    </div>
-    <p class="fine">Mac, Windows e Android · versão <span class="ver">0.4.3</span> · sem anúncios</p>
-  </div>
-</section>
-
-<div class="stats"><div class="wrap"><ul>
-  <li><b>3</b>plataformas</li>
-  <li><b>15</b>locais</li>
-  <li><b>7</b>cidades</li>
-  <li><b>21</b>cores de pano</li>
-  <li><b>12</b>conjuntos de bolas</li>
-  <li><b>18</b>tacos</li>
-</ul></div></div>
+<section class="hero"><div class="wrap">
+  <div class="top"><h1>Bilhar 8-ball em 3D, em bares e terraços de cidades reais</h1>
+  <div><p>Joga contra os adversários de cada local, treina sozinho ou desafia amigos online.</p>
+  <div class="get"><a class="btn primary" href="#descarregar">Descarregar grátis</a><a class="btn" href="#locais">Ver os 29 locais</a></div>
+  <p class="fine">Versão <span class="ver">0.5.0</span> para Mac, Windows e Android</p></div></div>
+  <img src="img/oriente.webp" srcset="img/oriente-s.webp 1200w, img/oriente.webp 2400w" sizes="(max-width: 1248px) 100vw, 1200px" width="2400" height="1350" alt="Mesa de bilhar num terraço do Parque das Nações ao pôr do sol, com a Torre Vasco da Gama e o Tejo ao fundo">
+  <dl class="spec"><div><dt>Locais</dt><dd>29, em 8 países</dd></div><div><dt>Modos</dt><dd>Casa, online, amigos e treino</dd></div><div><dt>Personagens</dt><dd>17, à tua escolha</dd></div><div><dt>Preço</dt><dd>Grátis, sem anúncios nem compras</dd></div></dl>
+</div></section>
 
 <section id="jogo"><div class="wrap">
-  <div class="about">
-    <div class="txt">
-      <p class="eyebrow">O jogo</p>
-      <h2>Bilhar a sério, num sítio bonito.</h2>
-      <p class="sub">Cada partida acontece num local com vida: um bar, uma esplanada ou um terraço de uma cidade real, com as ruas, os prédios e o relevo tirados de mapas verdadeiros.</p>
-      <p>As bolas comportam-se como numa mesa de verdade, com efeito, tabelas e saltos, e cada uma tem o seu som. À volta da mesa há gente que conversa, bebe, anda pelo local e reage às tuas jogadas.</p>
-      <p>Ganhas moedas a cada vitória e usas essas moedas para entrar em locais mais difíceis, do Bairro Alto ao alto de uma torre no Dubai.</p>
-    </div>
-    <figure class="shot"><img src="img/app-menu-s.webp" srcset="img/app-menu-s.webp 800w, img/app-menu.webp 1600w" sizes="(max-width: 1020px) 100vw, 660px" alt="Menu do Skyline Pool com a Tasca da Atalaia escolhida e os botões Jogar, Online e Treino" loading="lazy"></figure>
-  </div>
-
-  <ol class="steps">
-    <li><h3>Aponta</h3><p>Arrasta para os lados para rodar o taco. Clicar numa bola vira-te logo para ela, e a linha de mira mostra o caminho.</p></li>
-    <li><h3>Puxa</h3><p>Arrasta para baixo para puxar o taco para trás. Quanto mais puxas, mais força. Também há uma barra de força ao lado.</p></li>
-    <li><h3>Larga</h3><p>Larga para tacar. Na bola branca do canto escolhes o efeito: puxar, seguir ou dar para os lados.</p></li>
-  </ol>
-  <p class="rules"><b>Regras do 8-ball:</b> um jogador fica com as lisas (1 a 7) e o outro com as riscadas (9 a 15). Ganha quem meter todas as suas e depois a bola 8. Se meteres a branca, o adversário fica com bola na mão.</p>
+  <div class="split"><div class="intro"><h2>Escolhe onde jogas</h2><p>Antes de jogares vês a entrada, o prémio, a experiência e a dificuldade de cada local, e quantas vitórias já lá tens. Estão todos abertos desde o início.</p><dl class="facts"><div><dt>Para conquistar um local</dt><dd>3 vitórias</dd></div><div><dt>Ao ganhar</dt><dd>Prémio e 100 a 260 XP</dd></div><div><dt>Ao perder</dt><dd>30 XP</dd></div><div><dt>Bónus por dia</dt><dd>100 moedas</dd></div></dl></div>
+  <img class="shot" src="img/app-menu-s.webp" srcset="img/app-menu-s.webp 800w, img/app-menu.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Menu do jogo com a Cobertura do Oriente escolhida e os cartões dos locais em baixo" loading="lazy"></div>
+  <ol class="three"><li><h3>1. Aponta</h3><p>Arrasta para os lados. Clicar numa bola vira-te logo para ela, e a linha de mira mostra o caminho.</p></li><li><h3>2. Puxa</h3><p>Arrasta para baixo, ou puxa a barra de força. Quanto mais puxas, mais forte sai a tacada.</p></li><li><h3>3. Larga</h3><p>A tacada sai. Na bola branca do canto escolhes o efeito: puxar, seguir ou dar para os lados.</p></li></ol>
+  <p class="note">Regras do 8-ball: um jogador fica com as lisas (1 a 7) e o outro com as riscadas (9 a 15). Ganha quem meter todas as suas e depois a bola 8. Se meteres a branca, o adversário fica com bola na mão.</p>
 </div></section>
 
-<section id="modos" class="alt-bg"><div class="wrap">
-  <p class="eyebrow">Modos de jogo</p>
-  <h2>Três maneiras de jogar.</h2>
-  <div class="modes">
-    <article>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></div>
-      <h3>Carreira</h3>
-      <p>Contra o computador, local a local. Pagas a entrada, ganhas o prémio e sobes de nível.</p>
-      <ul><li>15 locais, da tasca ao lounge no Dubai</li><li>Adversários cada vez mais fortes</li><li>3 vitórias conquistam um local</li></ul>
-    </article>
-    <article>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-      <h3>Online</h3>
-      <p>Contra pessoas a sério, num servidor sempre ligado.</p>
-      <ul><li>Adversário aleatório no local que escolheres</li><li>Sala privada com um código de 5 letras</li><li>Chat, frases feitas e emojis</li></ul>
-    </article>
-    <article>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-      <h3>Treino</h3>
-      <p>Sozinho na mesa, sem relógio e sem moedas em jogo.</p>
-      <ul><li>Experimenta tacadas difíceis</li><li>Aprende a usar o efeito</li><li>Em qualquer local que já tenhas aberto</li></ul>
-    </article>
+<section><div class="wrap"><div class="split rev"><img class="shot" src="img/jogo-s.webp" srcset="img/jogo-s.webp 800w, img/jogo.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Partida na Tasca da Atalaia: o jogador a apontar, com o marcador em cima, o mapa da mesa à esquerda e a barra de força à direita" loading="lazy">
+  <div class="intro"><h2>Tudo o que precisas à vista</h2><p>O marcador mostra as bolas que faltam a cada um, o prémio e o tempo de cada jogada. O mapa da mesa, as bolas que já entraram e as dicas podem ser desligados.</p><dl class="facts"><div><dt>Vistas</dt><dd>3.ª pessoa, taco e de cima</dd></div><div><dt>Ajuda na mira</dt><dd>4 níveis</dd></div><div><dt>Comandos</dt><dd>Rato, teclado, comando ou toque</dd></div><div><dt>Passear e drone</dt><dd>Em qualquer altura (Mac e Windows)</dd></div></dl></div></div>
+</div></section>
+
+<section id="modos"><div class="wrap"><h2>Modos de jogo</h2>
+  <div class="tw"><table class="modes"><thead><tr><th></th><th scope="col">Contra a casa</th><th scope="col">Online</th><th scope="col">Entre amigos</th><th scope="col">Treino</th></tr></thead><tbody>
+  <tr><th scope="row">Adversário</th><td>Computador, mais forte de local para local</td><td>Alguém que escolheu o mesmo local</td><td>Um amigo, por desafio ou código de sala</td><td>Ninguém</td></tr>
+  <tr><th scope="row">Moedas</th><td>Entrada e prémio do local</td><td>Entrada e prémio do local</td><td>Sem moedas</td><td>Sem moedas</td></tr>
+  <tr><th scope="row">Experiência</th><td>Sim</td><td>Sim</td><td>Não</td><td>Não</td></tr>
+  <tr><th scope="row">Tempo por jogada</th><td>50 segundos</td><td>35 segundos</td><td>35 segundos</td><td>Sem limite</td></tr>
+  <tr><th scope="row">Internet</th><td>Não precisa</td><td>Precisa</td><td>Precisa</td><td>Não precisa</td></tr></tbody></table></div>
+</div></section>
+
+<section id="locais"><div class="wrap"><div class="intro"><h2>Locais</h2><p>As ruas, os prédios e o relevo vêm de mapas abertos. Os bares e os restaurantes são inventados. Em todos escolhes se jogas de dia, ao pôr do sol ou de noite.</p></div>
+  <div class="filter" id="filter" role="group" aria-label="Filtrar por país"><button aria-pressed="true" data-f="">Todos<small>29</small></button><button aria-pressed="false" data-f="Portugal">Portugal<small>15</small></button><button aria-pressed="false" data-f="Estados Unidos">Estados Unidos<small>7</small></button><button aria-pressed="false" data-f="Emirados">Emirados<small>1</small></button><button aria-pressed="false" data-f="Austrália">Austrália<small>1</small></button><button aria-pressed="false" data-f="Brasil">Brasil<small>2</small></button><button aria-pressed="false" data-f="Itália">Itália<small>1</small></button><button aria-pressed="false" data-f="Grécia">Grécia<small>1</small></button><button aria-pressed="false" data-f="Japão">Japão<small>1</small></button></div>
+  <ul class="places"><li data-c="Portugal"><img src="img/tasca-s.webp" alt="Tasca com azulejos, balcão e mesa de pano verde" loading="lazy" width="800" height="600"><h3>Tasca da Atalaia</h3><p>Rua da Atalaia · Bairro Alto · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Fácil</dd></div><div><dt>Entrada</dt><dd>50</dd></div><div><dt>Prémio</dt><dd>100</dd></div><div><dt>Vitória</dt><dd>100 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/serta-s.webp" alt="Esplanada junto à ribeira na Sertã, com guarda-sóis e relva" loading="lazy" width="800" height="600"><h3>Esplanada da Carvalha</h3><p>Alameda da Carvalha · Sertã · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Acessível</dd></div><div><dt>Entrada</dt><dd>100</dd></div><div><dt>Prémio</dt><dd>200</dd></div><div><dt>Vitória</dt><dd>140 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/chiado-s.webp" alt="Terraço com luzes penduradas sobre os telhados do Chiado, com o Tejo e a ponte ao pôr do sol" loading="lazy" width="800" height="600"><h3>Terraço do Chiado</h3><p>Largo do Chiado · Baixa-Chiado · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Acessível</dd></div><div><dt>Entrada</dt><dd>250</dd></div><div><dt>Prémio</dt><dd>500</dd></div><div><dt>Vitória</dt><dd>140 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/moscavide-s.webp" alt="Terraço sobre os telhados de Moscavide, com a torre da igreja e as torres da Expo ao fundo" loading="lazy" width="800" height="600"><h3>Terraço de Moscavide</h3><p>Vila de Moscavide · Loures · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Acessível</dd></div><div><dt>Entrada</dt><dd>250</dd></div><div><dt>Prémio</dt><dd>500</dd></div><div><dt>Vitória</dt><dd>140 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/portela-s.webp" alt="Terraço no topo de um prédio da Portela, com mesa de pano vermelho" loading="lazy" width="800" height="600"><h3>Terraço da Portela</h3><p>Urbanização da Portela · Loures · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>500</dd></div><div><dt>Prémio</dt><dd>1000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/sesimbra-s.webp" alt="Esplanada na marginal de Sesimbra, com guarda-sóis azuis e barcos na baía" loading="lazy" width="800" height="600"><h3>Marisqueira da Baía</h3><p>Marginal de Sesimbra · Praia da Califórnia · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>500</dd></div><div><dt>Prémio</dt><dd>1000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/leiria-s.webp" alt="Esplanada em pedra no centro de Leiria, com o castelo iluminado no monte" loading="lazy" width="800" height="600"><h3>Café do Rossio</h3><p>Centro histórico · Leiria · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>1000</dd></div><div><dt>Prémio</dt><dd>2000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/porto-s.webp" alt="Terraço sobre o Douro com a Ponte Luís I e a Ribeira ao fundo" loading="lazy" width="800" height="600"><h3>Caves do Cais</h3><p>Cais de Gaia · Ribeira do Porto · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>1000</dd></div><div><dt>Prémio</dt><dd>2000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/oriente-s.webp" alt="Cobertura no Parque das Nações com a Torre Vasco da Gama" loading="lazy" width="800" height="600"><h3>Cobertura do Oriente</h3><p>Parque das Nações · Lisboa · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>2500</dd></div><div><dt>Prémio</dt><dd>5000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/algarve-s.webp" alt="Bar de praia em madeira no Algarve, com o mar e os leixões dourados" loading="lazy" width="800" height="600"><h3>Bar do Peneco</h3><p>Praia do Peneco · Algarve · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>2500</dd></div><div><dt>Prémio</dt><dd>5000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/luz-s.webp" alt="Mesa de bilhar no centro do relvado da Luz, com as bancadas cheias" loading="lazy" width="800" height="600"><h3>Relvado da Luz</h3><p>Estádio da Luz · Benfica · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Muito difícil</dd></div><div><dt>Entrada</dt><dd>5000</dd></div><div><dt>Prémio</dt><dd>10&#8239;000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/alvalade-s.webp" alt="Mesa de bilhar no centro do relvado de Alvalade, com as bancadas a verde e branco" loading="lazy" width="800" height="600"><h3>Relvado de Alvalade</h3><p>Estádio de Alvalade · Lumiar · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Muito difícil</dd></div><div><dt>Entrada</dt><dd>5000</dd></div><div><dt>Prémio</dt><dd>10&#8239;000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/sintra-s.webp" alt="Café da Vila Velha, Sintra: As chaminés do Palácio Nacional, a Pena e o Castelo dos Mouros no alto da serra." loading="lazy" width="800" height="600"><h3>Café da Vila Velha</h3><p>Vila Velha · Sintra · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Acessível</dd></div><div><dt>Entrada</dt><dd>300</dd></div><div><dt>Prémio</dt><dd>600</dd></div><div><dt>Vitória</dt><dd>140 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/guimaraes-s.webp" alt="Taberna do Condado, Guimarães: Ao pé do castelo onde Portugal começou, com o Paço dos Duques atrás." loading="lazy" width="800" height="600"><h3>Taberna do Condado</h3><p>Colina Sagrada · Guimarães · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Acessível</dd></div><div><dt>Entrada</dt><dd>350</dd></div><div><dt>Prémio</dt><dd>700</dd></div><div><dt>Vitória</dt><dd>140 XP</dd></div></dl></li><li data-c="Portugal"><img src="img/corteingles-s.webp" alt="Cobertura 46, Lisboa: Lisboa inteira cá em baixo: o Parque Eduardo VII, as Amoreiras, o castelo e o Tejo." loading="lazy" width="800" height="600"><h3>Cobertura 46</h3><p>El Corte Inglés · São Sebastião · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>800</dd></div><div><dt>Prémio</dt><dd>1600</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/miami-s.webp" alt="Penthouse com mesa branca, sofás e janelas para a cidade à noite" loading="lazy" width="800" height="600"><h3>Ocean Drive Penthouse</h3><p>Ocean Drive · South Beach · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>1000</dd></div><div><dt>Prémio</dt><dd>2000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/ny-s.webp" alt="Loft com janelas altas e prédios iluminados de Nova Iorque" loading="lazy" width="800" height="600"><h3>Tribeca Sky Loft</h3><p>Hudson Street · Tribeca · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>5000</dd></div><div><dt>Prémio</dt><dd>10&#8239;000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/santamonica-s.webp" alt="Pacific Shack, Santa Monica: Mesa em cima da areia, a roda gigante do cais acesa e o Pacífico à frente." loading="lazy" width="800" height="600"><h3>Pacific Shack</h3><p>Santa Monica Beach · Califórnia · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>1500</dd></div><div><dt>Prémio</dt><dd>3000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/hollywood-s.webp" alt="Sessão da Meia-Noite, Hollywood: O letreiro na serra, o observatório lá em cima e os projetores a varrer o céu." loading="lazy" width="800" height="600"><h3>Sessão da Meia-Noite</h3><p>Hollywood Boulevard · Los Angeles · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>2500</dd></div><div><dt>Prémio</dt><dd>5000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/la-s.webp" alt="Rooftop 58, Los Angeles: Piscina na cobertura, palmeiras e as torres da Baixa a acender uma a uma." loading="lazy" width="800" height="600"><h3>Rooftop 58</h3><p>Spring Street · Downtown LA · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>3500</dd></div><div><dt>Prémio</dt><dd>7000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/sanfrancisco-s.webp" alt="Bay & Fog, São Francisco: A Golden Gate a furar o nevoeiro, veleiros na baía e o Palácio das Belas-Artes." loading="lazy" width="800" height="600"><h3>Bay & Fog</h3><p>Marina District · São Francisco · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>4000</dd></div><div><dt>Prémio</dt><dd>8000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Estados Unidos"><img src="img/chicago-s.webp" alt="River North Tap, Chicago: Tijolo e aço por cima do rio, entre as maçarocas da Marina City e a Willis Tower." loading="lazy" width="800" height="600"><h3>River North Tap</h3><p>Chicago River · Loop · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>4500</dd></div><div><dt>Prémio</dt><dd>9000</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Emirados"><img src="img/dubai-s.webp" alt="Lounge no alto de uma torre no Dubai, com arranha-céus iluminados" loading="lazy" width="800" height="600"><h3>Downtown Sky Lounge</h3><p>Downtown Dubai · Burj Khalifa · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Mestre</dd></div><div><dt>Entrada</dt><dd>25&#8239;000</dd></div><div><dt>Prémio</dt><dd>50&#8239;000</dd></div><div><dt>Vitória</dt><dd>260 XP</dd></div></dl></li><li data-c="Austrália"><img src="img/sydney-s.webp" alt="Harbour Room, Sydney: A Ópera de um lado, a ponte da baía do outro e os ferries verdes a passar." loading="lazy" width="800" height="600"><h3>Harbour Room</h3><p>The Rocks · Sydney · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>2000</dd></div><div><dt>Prémio</dt><dd>4000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Brasil"><img src="img/rio-s.webp" alt="Boteco da Enseada, Rio de Janeiro: O Pão de Açúcar à frente, o Cristo Redentor atrás e o bondinho a subir." loading="lazy" width="800" height="600"><h3>Boteco da Enseada</h3><p>Enseada de Botafogo · Rio · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>1000</dd></div><div><dt>Prémio</dt><dd>2000</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Brasil"><img src="img/saopaulo-s.webp" alt="Laje Paulista, São Paulo: O museu suspenso, as antenas iluminadas e um mar de prédios até ao horizonte." loading="lazy" width="800" height="600"><h3>Laje Paulista</h3><p>Avenida Paulista · São Paulo · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Média</dd></div><div><dt>Entrada</dt><dd>1800</dd></div><div><dt>Prémio</dt><dd>3600</dd></div><div><dt>Vitória</dt><dd>180 XP</dd></div></dl></li><li data-c="Itália"><img src="img/roma-s.webp" alt="Terrazza Celio, Roma: Toalha aos quadrados, spritz na mesa e o Coliseu a duzentos metros." loading="lazy" width="800" height="600"><h3>Terrazza Celio</h3><p>Colle Oppio · Coliseu · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>2200</dd></div><div><dt>Prémio</dt><dd>4400</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Grécia"><img src="img/santorini-s.webp" alt="Kaldera, Santorini: Casas caiadas, cúpulas azuis, buganvílias e a caldeira lá em baixo." loading="lazy" width="800" height="600"><h3>Kaldera</h3><p>Oia · Santorini · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Difícil</dd></div><div><dt>Entrada</dt><dd>2600</dd></div><div><dt>Prémio</dt><dd>5200</dd></div><div><dt>Vitória</dt><dd>220 XP</dd></div></dl></li><li data-c="Japão"><img src="img/toquio-s.webp" alt="屋上酒場 Okujō, Tóquio: Uma izakaya no telhado, lanternas vermelhas e a Torre de Tóquio acesa." loading="lazy" width="800" height="600"><h3>屋上酒場 Okujō</h3><p>Shiba · Torre de Tóquio · Dia, pôr do sol ou noite</p><dl><div><dt>Adversários</dt><dd>Muito difícil</dd></div><div><dt>Entrada</dt><dd>6000</dd></div><div><dt>Prémio</dt><dd>12&#8239;000</dd></div><div><dt>Vitória</dt><dd>260 XP</dd></div></dl></li></ul>
+</div></section>
+
+<section id="personalizar"><div class="wrap"><div class="intro"><h2>Personalizar</h2><p>O que mudas aparece logo na mesa e fica guardado para todos os locais. Está tudo disponível desde o início.</p></div>
+  <div class="filter" role="tablist" aria-label="Personalizar"><button role="tab" id="t-mesa" aria-controls="p-mesa" aria-selected="true">Mesa</button><button role="tab" id="t-bolas" aria-controls="p-bolas" aria-selected="false" tabindex="-1">Bolas</button><button role="tab" id="t-taco" aria-controls="p-taco" aria-selected="false" tabindex="-1">Taco</button></div>
+  <div class="panels">
+  <div class="panel" role="tabpanel" id="p-mesa" aria-labelledby="t-mesa"><img class="shot" src="img/app-mesa-s.webp" srcset="img/app-mesa-s.webp 800w, img/app-mesa.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Separador Mesa, com as cores de pano ao lado da mesa" loading="lazy"><div><dl class="facts"><div><dt>Pano</dt><dd>20 cores ou a tua</dd></div><div><dt>Tabelas</dt><dd>11 acabamentos</dd></div><div><dt>Ferragens</dt><dd>7</dd></div><div><dt>Bolsas</dt><dd>7 cores</dd></div><div><dt>Diamantes</dt><dd>6 cores</dd></div><div><dt>Logótipo no pano</dt><dd>A cores ou estampado</dd></div><div><dt>Candeeiro</dt><dd>4 modelos</dd></div></dl></div></div>
+  <div class="panel" role="tabpanel" id="p-bolas" aria-labelledby="t-bolas" hidden><img class="shot" src="img/app-bolas-s.webp" srcset="img/app-bolas-s.webp 800w, img/app-bolas.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Separador Bolas com os conjuntos e o triângulo na mesa" loading="lazy"><div><dl class="facts"><div><dt>Conjuntos</dt><dd>12</dd></div><div><dt>Bola branca</dt><dd>4 modelos</dd></div></dl><p class="names">Clássicas, Torneio, Prata, Noite, Néon, Marfim antigo, Pastel, Oceano, Pôr do sol, Anos 70, Verde-rubro, Preto e branco.</p></div></div>
+  <div class="panel" role="tabpanel" id="p-taco" aria-labelledby="t-taco" hidden><img class="shot" src="img/app-taco-s.webp" srcset="img/app-taco-s.webp 800w, img/app-taco.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Separador Taco com a lista de tacos e o jogador a segurar o escolhido" loading="lazy"><div><dl class="facts"><div><dt>Tacos</dt><dd>18, mais o do local</dd></div></dl><p class="names">Mogno, Nogueira, Teca, Ébano e ouro, Skyline, Prata polida, Azul meia-noite, Azul giz, Gelo, Pérola, Marfim e ouro, Carbono, Vermelho corrida, Verde inglês, Ametista, Rosa, Laranja, Néon.</p></div></div>
   </div>
 </div></section>
 
-<section id="locais"><div class="wrap">
-  <div class="head-row">
-    <div>
-      <p class="eyebrow">Locais</p>
-      <h2>Quinze locais em sítios reais.</h2>
-    </div>
-    <div class="legend"><span>Portugal · 12</span><span>Estados Unidos · 2</span><span>Emirados · 1</span></div>
-  </div>
-  <p class="sub">Começas numa tasca do Bairro Alto. Cada local tem a sua hora do dia, a sua luz e a sua clientela. Estão todos abertos desde o início.</p>
-  <div class="places">
-    <figure><img src="img/tasca-s.webp" alt="Tasca com azulejos, balcão e mesa de pano verde" loading="lazy"><span class="n">1</span><span class="tag">Noite</span><figcaption>Tasca da Atalaia<span>Bairro Alto · Lisboa</span></figcaption></figure>
-    <figure><img src="img/serta-s.webp" alt="Esplanada junto à ribeira na Sertã, com guarda-sóis e relva" loading="lazy"><span class="n">2</span><span class="tag">Dia</span><figcaption>Esplanada da Carvalha<span>Alameda da Carvalha · Sertã</span></figcaption></figure>
-    <figure><img src="img/chiado-s.webp" alt="Terraço com luzes penduradas sobre os telhados do Chiado, com o Tejo e a ponte ao pôr do sol" loading="lazy"><span class="n">3</span><span class="tag">Pôr do sol</span><figcaption>Terraço do Chiado<span>Largo do Chiado · Lisboa</span></figcaption></figure>
-    <figure><img src="img/moscavide-s.webp" alt="Terraço sobre os telhados de Moscavide, com a torre da igreja e as torres da Expo ao fundo" loading="lazy"><span class="n">4</span><span class="tag">Fim da tarde</span><figcaption>Terraço de Moscavide<span>Moscavide · Loures</span></figcaption></figure>
-    <figure><img src="img/portela-s.webp" alt="Terraço no topo de um prédio da Portela, com mesa de pano vermelho" loading="lazy"><span class="n">5</span><span class="tag">Fim da tarde</span><figcaption>Terraço da Portela<span>Urbanização da Portela · Loures</span></figcaption></figure>
-    <figure><img src="img/sesimbra-s.webp" alt="Esplanada na marginal de Sesimbra, com guarda-sóis azuis e barcos na baía" loading="lazy"><span class="n">6</span><span class="tag">Fim da tarde</span><figcaption>Marisqueira da Baía<span>Marginal · Sesimbra</span></figcaption></figure>
-    <figure><img src="img/leiria-s.webp" alt="Esplanada em pedra no centro de Leiria, com o castelo iluminado no monte" loading="lazy"><span class="n">7</span><span class="tag">Crepúsculo</span><figcaption>Café do Rossio<span>Centro histórico · Leiria</span></figcaption></figure>
-    <figure><img src="img/porto-s.webp" alt="Terraço sobre o Douro com a Ponte Luís I e a Ribeira ao fundo" loading="lazy"><span class="n">8</span><span class="tag">Hora dourada</span><figcaption>Caves do Cais<span>Cais de Gaia · Porto</span></figcaption></figure>
-    <figure><img src="img/oriente-s.webp" alt="Cobertura no Parque das Nações com a Torre Vasco da Gama" loading="lazy"><span class="n">9</span><span class="tag">Crepúsculo</span><figcaption>Cobertura do Oriente<span>Parque das Nações · Lisboa</span></figcaption></figure>
-    <figure><img src="img/algarve-s.webp" alt="Bar de praia em madeira no Algarve, com o mar e os leixões dourados" loading="lazy"><span class="n">10</span><span class="tag">Meio-dia</span><figcaption>Bar do Peneco<span>Praia do Peneco · Albufeira</span></figcaption></figure>
-    <figure><img src="img/luz-s.webp" alt="Mesa de bilhar no centro do relvado da Luz, com as bancadas cheias" loading="lazy"><span class="n">11</span><span class="tag">Noite de jogo</span><figcaption>Relvado da Luz<span>Estádio da Luz · Lisboa</span></figcaption></figure>
-    <figure><img src="img/alvalade-s.webp" alt="Mesa de bilhar no centro do relvado de Alvalade, com as bancadas a verde e branco" loading="lazy"><span class="n">12</span><span class="tag">Pôr do sol</span><figcaption>Relvado de Alvalade<span>Estádio de Alvalade · Lisboa</span></figcaption></figure>
-    <figure><img src="img/miami-s.webp" alt="Penthouse com mesa branca, sofás e janelas para a cidade à noite" loading="lazy"><span class="n">13</span><span class="tag">Noite</span><figcaption>Ocean Drive Penthouse<span>South Beach · Miami</span></figcaption></figure>
-    <figure><img src="img/ny-s.webp" alt="Loft com janelas altas e prédios iluminados de Nova Iorque" loading="lazy"><span class="n">14</span><span class="tag">Noite</span><figcaption>Tribeca Sky Loft<span>Tribeca · Nova Iorque</span></figcaption></figure>
-    <figure><img src="img/dubai-s.webp" alt="Lounge no alto de uma torre no Dubai, com arranha-céus iluminados" loading="lazy"><span class="n">15</span><span class="tag">Crepúsculo</span><figcaption>Downtown Sky Lounge<span>Downtown · Dubai</span></figcaption></figure>
-  </div>
-  <p class="note">Os bares e os restaurantes são inventados; as ruas, os prédios e as vistas não. Na vez do adversário podes levantar-te e passear pelo local, ou pegar no drone e ver a cidade de cima.</p>
+<section><div class="wrap"><div class="split"><div class="intro"><h2>O teu registo</h2><p>O Perfil guarda os teus resultados e as últimas 50 partidas.</p><dl class="facts"><div><dt>Resumo</dt><dd>Vitórias, séries e nível</dd></div><div><dt>Partidas</dt><dd>Adversário, local e moedas</dd></div><div><dt>Locais</dt><dd>Vitórias em cada um</dd></div><div><dt>Conta</dt><dd>O teu nome de utilizador</dd></div></dl></div><img class="shot" src="img/app-perfil-s.webp" srcset="img/app-perfil-s.webp 800w, img/app-perfil.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Perfil do jogador com vitórias, derrotas, melhor série, últimas partidas e locais" loading="lazy"></div></div></section>
+
+<section id="online"><div class="wrap"><div class="split rev"><img class="shot" src="img/app-chat-s.webp" srcset="img/app-chat-s.webp 800w, img/app-chat.webp 1600w" sizes="(max-width: 1000px) 100vw, 760px" width="1600" height="1038" alt="Partida com o chat aberto: emojis rápidos, frases feitas e mensagens" loading="lazy">
+  <div class="intro"><h2>Online</h2><ul class="rows"><li><h3>Adversário aleatório</h3><p>Escolhe o local e entra na fila. Quem ganha leva o prémio.</p></li><li><h3>Amigos</h3><p>Adiciona pelo @nome, vê quem está online e desafia.</p></li><li><h3>Sala com código</h3><p>Manda um código de 5 letras a quem quiseres.</p></li><li><h3>Chat</h3><p>Mensagens, frases feitas e emojis. Podes silenciar o adversário.</p></li><li><h3>Ligação perdida</h3><p>O jogo volta a ligar sozinho e o teu lugar fica guardado.</p></li></ul></div></div>
 </div></section>
 
-<section id="personalizar" class="alt-bg"><div class="wrap">
-  <p class="eyebrow">Personalizar</p>
-  <h2>A mesa é tua. Faz dela o que quiseres.</h2>
-  <p class="sub">Tudo o que mudas aparece logo na mesa do menu, e leva-se para todos os locais.</p>
-  <div class="custom">
-    <div class="tabs" role="tablist" aria-label="Personalizar">
-      <button class="tab" role="tab" id="t-mesa" aria-controls="p-mesa" aria-selected="true"><h3>Mesa <small>21 panos</small></h3><p>Pano, tabelas, ferragens, bolsas, diamantes, logótipo e candeeiro.</p></button>
-      <button class="tab" role="tab" id="t-bolas" aria-controls="p-bolas" aria-selected="false" tabindex="-1"><h3>Bolas <small>12 conjuntos</small></h3><p>Das clássicas às de néon, e 4 bolas brancas.</p></button>
-      <button class="tab" role="tab" id="t-taco" aria-controls="p-taco" aria-selected="false" tabindex="-1"><h3>Taco <small>18 tacos</small></h3><p>Madeiras, metais, carbono e tacos com brilho.</p></button>
-    </div>
-    <div>
-      <div class="panel" role="tabpanel" id="p-mesa" aria-labelledby="t-mesa">
-        <figure class="shot"><img src="img/app-mesa-s.webp" srcset="img/app-mesa-s.webp 800w, img/app-mesa.webp 1600w" sizes="(max-width: 1020px) 100vw, 680px" alt="Painel O teu jogo, separador Mesa, com as cores de pano ao lado da mesa" loading="lazy"></figure>
-        <div class="chips"><span>21 cores de pano ou uma à tua escolha</span><span>Tabelas em madeira ou lacadas</span><span>7 ferragens</span><span>7 cores de bolsas</span><span>6 cores de diamantes</span><span>Logótipo a cores ou estampado</span><span>Candeeiros</span></div>
-      </div>
-      <div class="panel" role="tabpanel" id="p-bolas" aria-labelledby="t-bolas" hidden>
-        <figure class="shot"><img src="img/app-bolas-s.webp" srcset="img/app-bolas-s.webp 800w, img/app-bolas.webp 1600w" sizes="(max-width: 1020px) 100vw, 680px" alt="Separador Bolas com os conjuntos de bolas e o triângulo de bolas de néon na mesa" loading="lazy"></figure>
-        <div class="chips"><span>Clássicas</span><span>Torneio</span><span>Prata</span><span>Noite</span><span>Néon</span><span>Marfim antigo</span><span>Pastel</span><span>Oceano</span><span>Pôr do sol</span><span>Anos 70</span><span>Vermelho e verde</span><span>Monocromo</span></div>
-      </div>
-      <div class="panel" role="tabpanel" id="p-taco" aria-labelledby="t-taco" hidden>
-        <figure class="shot"><img src="img/app-taco-s.webp" srcset="img/app-taco-s.webp 800w, img/app-taco.webp 1600w" sizes="(max-width: 1020px) 100vw, 680px" alt="Separador Taco com a lista de tacos e o jogador a segurar o taco escolhido" loading="lazy"></figure>
-        <div class="chips"><span>Mogno</span><span>Nogueira</span><span>Teca</span><span>Ébano e ouro</span><span>Skyline</span><span>Prata polida</span><span>Gelo</span><span>Pérola</span><span>Carbono</span><span>Néon</span><span>e mais 8</span></div>
-      </div>
-    </div>
-  </div>
+<section id="controlos"><div class="wrap"><h2>Controlos</h2>
+  <div class="tw"><table><thead><tr><th scope="col">Ação</th><th scope="col">Rato e teclado</th><th scope="col">Telemóvel</th></tr></thead><tbody>
+  <tr><th scope="row">Apontar</th><td>Arrastar para os lados, ou <kbd>←</kbd> <kbd>→</kbd> (mais devagar com <kbd>Shift</kbd>)</td><td>Arrastar para os lados</td></tr>
+  <tr><th scope="row">Dar a tacada</th><td>Arrastar para baixo e largar, ou manter <kbd>Espaço</kbd> e soltar</td><td>Arrastar para baixo e largar</td></tr>
+  <tr><th scope="row">Escolher uma bola</th><td>Clicar nela, ou <kbd>Tab</kbd> para passar à seguinte</td><td>Tocar nela</td></tr>
+  <tr><th scope="row">Mudar a vista</th><td><kbd>V</kbd></td><td>Botão Vista</td></tr>
+  <tr><th scope="row">Passear · drone</th><td><kbd>F</kbd> · <kbd>C</kbd></td><td>Não disponível</td></tr>
+  <tr><th scope="row">Chat · emoji rápido</th><td><kbd>T</kbd> · <kbd>Alt</kbd> + <kbd>1</kbd> a <kbd>9</kbd></td><td>Botão Chat</td></tr>
+  <tr><th scope="row">Desistir da tacada, pausa</th><td><kbd>Esc</kbd></td><td>Botão voltar</td></tr></tbody></table></div>
 </div></section>
 
-<section id="online"><div class="wrap">
-  <div class="online">
-    <figure class="shot"><img src="img/app-chat-s.webp" srcset="img/app-chat-s.webp 800w, img/app-chat.webp 1600w" sizes="(max-width: 1020px) 100vw, 660px" alt="Partida online com o chat aberto: emojis rápidos, frases feitas e mensagens trocadas com o adversário" loading="lazy"></figure>
-    <div>
-      <p class="eyebrow">Online</p>
-      <h2>Joga com quem quiseres.</h2>
-      <ul class="list">
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div><div><h3>Adversário aleatório</h3><p>Escolhe o local e entra na fila. Pagas a entrada e quem ganha leva o prémio.</p></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div><div><h3>Sala para um amigo</h3><p>Cria uma sala, manda o código de 5 letras e jogam os dois. Entre amigos não há moedas em jogo.</p></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><h3>Chat e emojis</h3><p>Mensagens, frases feitas e emojis que aparecem grandes ao lado do teu nome. Podes silenciar o adversário.</p></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".5"/></svg></div><div><h3>Ligação que aguenta</h3><p>Se a internet falhar, o jogo volta a ligar sozinho e o teu lugar fica guardado.</p></div></li>
-      </ul>
-      <p class="keys"><kbd>T</kbd> abre o chat · <kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd> manda um emoji</p>
-    </div>
-  </div>
+<section id="descarregar"><div class="wrap"><div class="intro"><h2>Descarregar</h2><p>Cerca de 250 MB. O instalador traz a versão 0.4.3; ao abrir, o jogo descarrega sozinho a 0.5.0 (perto de 180 MB) e as seguintes.</p></div>
+  <ul class="dls">
+  <li><h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>Mac</h3><p>macOS 12 ou mais recente, com Apple M1 ou posterior. Tens um Mac com Intel? <a data-dl="intel" href="#">Descarrega esta versão</a>.</p><a class="btn primary" data-dl="mac" href="#">Descarregar para Mac</a><details><summary>Como instalar pela primeira vez</summary><ol><li>Abre o ficheiro descarregado e arrasta o Skyline Pool para Aplicações.</li><li>Abre-o. O Mac avisa que não consegue verificar o programador: carrega em <b>OK</b>.</li><li>Vai a Definições do Sistema, Privacidade e segurança, e carrega em <b>Abrir mesmo assim</b>.</li></ol></details></li>
+  <li><h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.6zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</h3><p>Windows 10 ou 11, de 64 bits.</p><a class="btn primary" data-dl="win" href="#">Descarregar para Windows</a><details><summary>Como instalar pela primeira vez</summary><ol><li>Abre o instalador descarregado.</li><li>Se aparecer “O Windows protegeu o computador”, carrega em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li><li>Segue os passos do instalador.</li></ol></details></li>
+  <li><h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3><p>Android 7 ou mais recente. Recomendado: telemóvel dos últimos 4 anos.</p><a class="btn primary" data-dl="android" href="#">Descarregar APK</a><details><summary>Como instalar pela primeira vez</summary><ol><li>Descarrega o ficheiro no telemóvel e abre-o.</li><li>Se o Android pedir, deixa o navegador ou os Ficheiros <b>instalar apps desconhecidas</b>.</li><li>Carrega em <b>Instalar</b>. Se aparecer um aviso do Play Protect, carrega em <b>Instalar mesmo assim</b>.</li></ol></details></li>
+  </ul>
+  <p class="note">Os avisos aparecem porque o jogo ainda não tem uma assinatura paga da Apple ou da Microsoft. <a href="https://github.com/pokzun/skyline-pool/releases">Todas as versões</a></p>
 </div></section>
 
-<section class="alt-bg"><div class="wrap">
-  <p class="eyebrow">E ainda</p>
-  <h2>Os pormenores que fazem a diferença.</h2>
-  <div class="feats">
-    <div><b></b><h3>Passeia e voa</h3><p>Na vez do adversário, levanta-te e anda pelo local, encosta-te ao parapeito ou pilota um drone pela cidade.</p></div>
-    <div><b></b><h3>Filmado como na TV</h3><p>Enquanto o adversário joga, a câmara filma sozinha: planos da mesa, reações e voos de drone.</p></div>
-    <div><b></b><h3>Gente à volta</h3><p>Quem está no local conversa, bebe, aplaude as boas jogadas e anda de um lado para o outro.</p></div>
-    <div><b></b><h3>Ajuda na mira à medida</h3><p>Completa, normal, pro ou desligada. Começa com ajuda e tira-a quando estiveres pronto.</p></div>
-    <div><b></b><h3>Corre suave</h3><p>A qualidade ajusta-se sozinha para o jogo não abrandar. Podes também escolhê-la à mão.</p></div>
-    <div><b></b><h3>Como gostas</h3><p>Vista inicial, tamanho dos menus, minimapa, contador de FPS, sensibilidade da mira, sons e volume.</p></div>
-    <div><b></b><h3>Acessível</h3><p>Bolas numeradas no ecrã para daltónicos e um tutorial curto na primeira partida.</p></div>
-    <div><b></b><h3>Comando</h3><p>Joga com rato e teclado ou com um comando: analógico para apontar, botões para tacar e mudar de vista.</p></div>
-    <div><b></b><h3>Perfil</h3><p>Escolhe a tua personagem e acompanha vitórias, séries, nível e locais conquistados.</p></div>
-  </div>
-  <div class="pair">
-    <figure><div class="shot"><img src="img/jogo-s.webp" srcset="img/jogo-s.webp 800w, img/jogo.webp 1600w" sizes="(max-width: 720px) 100vw, 580px" alt="Ecrã de jogo: o jogador junto à mesa, com o marcador no topo" loading="lazy"></div><figcaption>Ecrã de jogo, com o marcador, a barra de força e as bolas que já entraram.</figcaption></figure>
-    <figure><div class="shot"><img src="img/drone-s.webp" srcset="img/drone-s.webp 800w, img/drone.webp 1600w" sizes="(max-width: 720px) 100vw, 580px" alt="Vista de drone sobre o terraço no Parque das Nações" loading="lazy"></div><figcaption>O drone sobre a Cobertura do Oriente, no Parque das Nações.</figcaption></figure>
-  </div>
+<section id="novidades"><div class="wrap"><h2>Novidades</h2>
+  <ol class="log"><li><h3>Versão 0.5.0 <span class="new">Atual</span> <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Catorze locais novos: Sintra, o castelo de Guimarães e São Sebastião em Lisboa; Los Angeles, Hollywood, Santa Monica, São Francisco e Chicago; Rio de Janeiro e São Paulo; Sydney, Roma, Santorini e Tóquio. Em todos os locais escolhes dia, pôr do sol ou noite. Escolher um local e entrar num jogo ficou muito mais rápido, e enquanto a vista se prepara vês a fotografia do local em vez de um ecrã preto. Cidades muito mais reais: fachadas com cantarias, varandas de ferro, estores e azulejos em relevo, ruas com alcatrão, lancil e calçada, carros a sério e a sombra do sol calculada em toda a cidade. As pessoas falam com gestos naturais, assentam bem os pés e vestem roupa com dobras e trama. Imagem mais nítida, com os contornos suavizados. Menus mais limpos e com melhor leitura em todos os tamanhos de janela. Cada local mostra a experiência que dá e a dificuldade. O Perfil guarda as últimas 50 partidas e a tua melhor série. O fim da partida mostra bolas, tacadas com bola, faltas e duração. O adversário da casa já tem uma personagem que condiz com o nome. Corrigido o ecrã que piscava a preto quando o jogo ajustava a resolução. Se a imagem ficar toda branca, por exemplo depois de o computador hibernar, o jogo recupera sozinho. Muito mais fluido: a imagem custa até um terço do que custava, acompanha ecrãs de 120, 144 e 240 Hz, e o jogo mede o teu computador no primeiro arranque e escolhe sozinho a qualidade certa. Também podes limitar as imagens por segundo nas definições.</p></li><li><h3>Versão 0.4.15 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Pessoas muito mais reais: cabelo feito madeixa a madeixa, com penteados próprios, olhos com a cor de cada um e 17 rostos diferentes, sem as antigas manchas no pescoço. Retratos novos. Na qualidade Baixa, as sobrancelhas já não parecem riscos pretos.</p></li><li><h3>Versão 0.4.14 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>A rua da Tasca da Atalaia foi refeita: portas e janelas a sério, varandas de ferro com plantas e roupa a secar, lanternas nas paredes, e uma livraria, uma mercearia e um restaurante iluminados do outro lado do vidro.</p></li></ol>
+  <details class="more"><summary>Versões anteriores (16)</summary><ol><li><h3>Versão 0.4.13 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Seis locais novos em Portugal: Moscavide, Sesimbra, Leiria, uma praia em Albufeira e o relvado dos estádios da Luz e de Alvalade, com as bancadas cheias. A fila de locais do menu corre para os lados, com setas, roda do rato ou dedo. Em janelas estreitas, os botões já não tapam o nome do adversário. Esta atualização é maior do que o costume (cerca de 60 MB).</p></li><li><h3>Versão 0.4.12 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Mais leve, sobretudo em PCs fracos: menos trabalho por imagem, pessoas afastadas mais simples e memória libertada ao mudar de local. No Dubai, a água já não aparece por cima das ruas. Telhados, prédios ao longe e janelas mais reais em todas as cidades. As mãos já não entram nas pernas.</p></li><li><h3>Versão 0.4.11 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Ecrã de jogo novo, com os retratos dos jogadores e botões mais claros para Passear, Drone e Vista. O jogo começa outra vez em 3.ª pessoa. As mãos agarram mesmo o taco e os copos, e quem está sentado pousa-as nas pernas. Nunca ficam duas janelas abertas ao mesmo tempo.</p></li><li><h3>Versão 0.4.10 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Todos os locais estão abertos para toda a gente: já não é preciso ganhar num para jogar no seguinte.</p></li><li><h3>Versão 0.4.9 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Menus mais bonitos: Perfil novo com nível e locais, retratos novos e maiores para escolher a personagem, cartão do jogador no topo, interruptores nas Definições e "Desafiar um amigo" dentro de Online. A personagem vira-se para ti e a roupa já não deixa ver a pele por baixo. Corrigidos vários erros nos desafios e nas atualizações automáticas, que já não interrompem o que estás a fazer.</p></li><li><h3>Versão 0.4.8 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Correção: os tacos voltam a ver-se. Tinham desaparecido na 0.4.6.</p></li><li><h3>Versão 0.4.7 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Campos de nome redesenhados: o @ dentro do campo, brilho ao escrever e verde ou vermelho conforme o nome está livre ou ocupado.</p></li><li><h3>Versão 0.4.6 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Amigos: adiciona pessoas pelo @nome, vê quem está online e desafia com um toque. Cada pessoa tem perfil com a sua personagem, e no online o adversário aparece com a personagem e o taco que escolheu.</p></li><li><h3>Versão 0.4.5 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Ofertas para o teu nome: quando há moedas oferecidas ao teu @nome, chegam sozinhas ao abrir o jogo.</p></li><li><h3>Versão 0.4.4 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Sem o modo cinematográfico: na vez do adversário vês a mesa com a câmara normal. Chega sozinha a quem tem a 0.4.3.</p></li><li><h3>Versão 0.4.3 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Nome de utilizador obrigatório: na primeira vez que entras escolhes o teu @nome. Atualizações automáticas: a partir desta versão o jogo atualiza-se sozinho, sem teres de descarregar nada outra vez.</p></li><li><h3>Versão 0.4.2 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Nomes de utilizador únicos: escolhes o teu no Perfil e é assim que te veem no online. Códigos de oferta nas Definições. Versão para Android.</p></li><li><h3>Versão 0.4.1 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Abre maximizada e nunca maior do que o ecrã, com botão de ecrã inteiro no topo e na pausa (ou F11, Alt+Enter). Qualidade escolhida pela placa gráfica e nova qualidade Baixa para PCs mais fracos. No online, o jogo espera que o servidor acorde em vez de desistir.</p></li><li><h3>Versão 0.4 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Logótipo e ícone novos, menus redesenhados (Online em cartões, fim de partida e perfil), mais opções para a mesa (bolsas, diamantes e logótipo no pano), vista inicial e tamanho dos menus nas definições.</p></li><li><h3>Versão 0.3 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Muitas opções de personalização: pano, tabelas, ferragens, candeeiro, 12 conjuntos de bolas, 4 bolas brancas e 18 tacos. Definições por separadores e chat nas partidas online.</p></li><li><h3>Versão 0.2 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Primeira versão pública: jogo online com amigos por código e adversário aleatório, tema prata e azul, e ícone novo.</p></li></ol></details>
 </div></section>
 
-<section id="controlos"><div class="wrap">
-  <p class="eyebrow">Controlos</p>
-  <h2>Aprende-se num minuto.</h2>
-  <div class="ctl"><table>
-    <thead><tr><th scope="col">Tecla ou gesto</th><th scope="col">O que faz</th></tr></thead>
-    <tbody>
-      <tr><td>Arrastar para os lados</td><td>Apontar</td></tr>
-      <tr><td>Arrastar para baixo e largar</td><td>Puxar o taco e tacar (ou mantém <kbd>Espaço</kbd> e solta)</td></tr>
-      <tr><td>Clicar numa bola · <kbd>Tab</kbd></td><td>Virar para essa bola · passar à seguinte</td></tr>
-      <tr><td><kbd>←</kbd> <kbd>→</kbd> e <kbd>Shift</kbd></td><td>Afinar a mira, mais devagar com Shift</td></tr>
-      <tr><td><kbd>V</kbd></td><td>Mudar a vista: atrás do jogador, ao longo do taco ou de cima</td></tr>
-      <tr><td><kbd>F</kbd> · <kbd>C</kbd></td><td>Passear a pé · pilotar o drone (na vez do adversário)</td></tr>
-      <tr><td><kbd>Esc</kbd></td><td>Desistir da tacada ou fazer pausa</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section id="novidades" class="alt-bg"><div class="wrap">
-  <p class="eyebrow">Novidades</p>
-  <h2>O que mudou.</h2>
-  <ol class="log">
-    <li><h3>Versão 0.4.15 <span class="new">Atual</span> <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Pessoas muito mais reais: cabelo feito madeixa a madeixa, com penteados próprios, olhos com a cor de cada um e 17 rostos diferentes, sem as antigas manchas no pescoço. Retratos novos. Na qualidade Baixa, as sobrancelhas já não parecem riscos pretos.</p></li>
-    <li><h3>Versão 0.4.14 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>A rua da Tasca da Atalaia foi refeita: portas e janelas a sério, varandas de ferro com plantas e roupa a secar, lanternas nas paredes, e uma livraria, uma mercearia e um restaurante iluminados do outro lado do vidro.</p></li>
-    <li><h3>Versão 0.4.13 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Seis locais novos em Portugal: Moscavide, Sesimbra, Leiria, uma praia em Albufeira e o relvado dos estádios da Luz e de Alvalade, com as bancadas cheias. A fila de locais do menu corre para os lados, com setas, roda do rato ou dedo. Em janelas estreitas, os botões já não tapam o nome do adversário. Esta atualização é maior do que o costume (cerca de 60 MB).</p></li>
-    <li><h3>Versão 0.4.12 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Mais leve, sobretudo em PCs fracos: menos trabalho por imagem, pessoas afastadas mais simples e memória libertada ao mudar de local. No Dubai, a água já não aparece por cima das ruas. Telhados, prédios ao longe e janelas mais reais em todas as cidades. As mãos já não entram nas pernas.</p></li>
-    <li><h3>Versão 0.4.11 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Ecrã de jogo novo, com os retratos dos jogadores e botões mais claros para Passear, Drone e Vista. O jogo começa outra vez em 3.ª pessoa. As mãos agarram mesmo o taco e os copos, e quem está sentado pousa-as nas pernas. Nunca ficam duas janelas abertas ao mesmo tempo.</p></li>
-    <li><h3>Versão 0.4.10 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Todos os locais estão abertos para toda a gente: já não é preciso ganhar num para jogar no seguinte.</p></li>
-    <li><h3>Versão 0.4.9 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Menus mais bonitos: Perfil novo com nível e locais, retratos novos e maiores para escolher a personagem, cartão do jogador no topo, interruptores nas Definições e "Desafiar um amigo" dentro de Online. A personagem vira-se para ti e a roupa já não deixa ver a pele por baixo. Corrigidos vários erros nos desafios e nas atualizações automáticas, que já não interrompem o que estás a fazer.</p></li>
-    <li><h3>Versão 0.4.8 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Correção: os tacos voltam a ver-se. Tinham desaparecido na 0.4.6.</p></li>
-    <li><h3>Versão 0.4.7 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Campos de nome redesenhados: o @ dentro do campo, brilho ao escrever e verde ou vermelho conforme o nome está livre ou ocupado.</p></li>
-    <li><h3>Versão 0.4.6 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Amigos: adiciona pessoas pelo @nome, vê quem está online e desafia com um toque. Cada pessoa tem perfil com a sua personagem, e no online o adversário aparece com a personagem e o taco que escolheu.</p></li>
-    <li><h3>Versão 0.4.5 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Ofertas para o teu nome: quando há moedas oferecidas ao teu @nome, chegam sozinhas ao abrir o jogo.</p></li>
-    <li><h3>Versão 0.4.4 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Sem o modo cinematográfico: na vez do adversário vês a mesa com a câmara normal. Chega sozinha a quem tem a 0.4.3.</p></li>
-    <li><h3>Versão 0.4.3 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Nome de utilizador obrigatório: na primeira vez que entras escolhes o teu @nome. Atualizações automáticas: a partir desta versão o jogo atualiza-se sozinho, sem teres de descarregar nada outra vez.</p></li>
-    <li><h3>Versão 0.4.2 <time datetime="2026-12-22">22 de dezembro de 2026</time></h3><p>Nomes de utilizador únicos: escolhes o teu no Perfil e é assim que te veem no online. Códigos de oferta nas Definições. Versão para Android.</p></li>
-    <li><h3>Versão 0.4.1 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Abre maximizada e nunca maior do que o ecrã, com botão de ecrã inteiro no topo e na pausa (ou F11, Alt+Enter). Qualidade escolhida pela placa gráfica e nova qualidade Baixa para PCs mais fracos. No online, o jogo espera que o servidor acorde em vez de desistir.</p></li>
-    <li><h3>Versão 0.4 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Logótipo e ícone novos, menus redesenhados (Online em cartões, fim de partida e perfil), mais opções para a mesa (bolsas, diamantes e logótipo no pano), vista inicial e tamanho dos menus nas definições.</p></li>
-    <li><h3>Versão 0.3 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Muitas opções de personalização: pano, tabelas, ferragens, candeeiro, 12 conjuntos de bolas, 4 bolas brancas e 18 tacos. Definições por separadores e chat nas partidas online.</p></li>
-    <li><h3>Versão 0.2 <time datetime="2026-12-21">21 de dezembro de 2026</time></h3><p>Primeira versão pública: jogo online com amigos por código e adversário aleatório, tema prata e azul, e ícone novo.</p></li>
-  </ol>
-</div></section>
-
-<section id="perguntas"><div class="wrap">
-  <p class="eyebrow">Perguntas</p>
-  <h2>Perguntas frequentes.</h2>
-  <div class="faq">
+<section id="perguntas"><div class="wrap"><h2>Perguntas frequentes</h2><div class="faq">
     <details><summary>O jogo é mesmo grátis?</summary><p>Sim. Não há anúncios nem compras dentro do jogo. As moedas ganham-se a jogar e servem só para entrar nos locais.</p></details>
     <details><summary>Dá para jogar no telemóvel?</summary><p>Sim, no Android. Descarrega a APK na secção Descarregar. No telemóvel o jogo começa em qualidade Baixa e com menos gente à volta da mesa, para correr bem. Joga-se com o dedo, e o botão voltar faz pausa. Online, joga-se contra quem está no computador.</p></details>
     <details><summary>Em que computadores funciona?</summary><p>Mac com macOS 12 ou mais recente (há versão para Apple M1 e posteriores e outra para Intel) e Windows 10 ou 11, de 64 bits. Ocupa cerca de 250 MB.</p></details>
     <details><summary>Preciso de internet para jogar?</summary><p>Só para o modo Online. A carreira e o treino funcionam sem ligação. Se o servidor estiver parado há algum tempo, a primeira ligação pode demorar até um minuto.</p></details>
     <details><summary>Como ponho o jogo em ecrã inteiro?</summary><p>Carrega no botão de ecrã inteiro ao lado das Definições, ou em F11, Alt+Enter ou Ctrl+F (Cmd+F no Mac). Também está no menu de pausa.</p></details>
     <details><summary>O jogo está lento no meu computador. O que faço?</summary><p>Em Definições, Imagem, escolhe a qualidade Baixa ou Média. Com a qualidade automática ligada, o jogo também baixa sozinho se não estiver a correr bem.</p></details>
-    <details><summary>Como escolho o meu nome de utilizador?</summary><p>No menu, vai a Perfil e escreve o nome que queres: 3 a 16 letras sem acentos, números, _ ou ponto. O jogo diz-te logo se está livre. Depois de guardado, ninguém mais o pode usar, e é com ele que apareces no online.</p></details>
-    <details><summary>Como jogo com um amigo?</summary><p>No menu, carrega em Online e depois em "Criar sala para um amigo". Recebes um código de 5 letras: manda-o ao teu amigo, que o escreve em "Tenho um código".</p></details>
+    <details><summary>Como escolho o meu nome de utilizador?</summary><p>O jogo pede-to na primeira vez. Para o mudar, vai a Perfil, Conta, e escreve o nome que queres: 3 a 16 letras sem acentos, números, _ ou ponto. O jogo diz-te logo se está livre. Depois de guardado, ninguém mais o pode usar, e é com ele que apareces no online.</p></details>
+    <details><summary>Como jogo com um amigo?</summary><p>Há duas maneiras. Em Amigos, adiciona-o pelo @nome e carrega em Desafiar quando ele estiver online. Ou, em Online, escolhe “Criar uma sala” e manda-lhe o código de 5 letras, que ele escreve em “Tenho um código”.</p></details>
     <details><summary>Porque é que o Mac ou o Windows dão um aviso ao abrir?</summary><p>Porque o jogo ainda não tem uma assinatura paga da Apple ou da Microsoft. O ficheiro é o mesmo que publicamos aqui. Na secção Descarregar explicamos como abrir na primeira vez.</p></details>
     <details><summary>Os locais existem?</summary><p>As cidades, as ruas e os prédios sim: vêm de mapas abertos e de imagens de satélite. Os bares e os restaurantes são inventados.</p></details>
     <details><summary>Como atualizo o jogo?</summary><p>A partir da 0.4.3 o jogo atualiza-se sozinho: as novidades descem em segundo plano e entram quando não estás a meio de um jogo. Se tens a 0.4.1 ou a 0.4.2, descarrega a versão nova aqui e instala por cima, uma última vez. O teu perfil, as moedas e a personalização ficam guardados.</p></details>
-  </div>
-</div></section>
-
-<section class="dl" id="descarregar"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Descarregar</p>
-    <h2>Pronto para jogar?</h2>
-    <p class="sub">Grátis e sem anúncios. Instala, escolhe o nome e joga.</p>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>Mac</h3>
-      <a class="btn primary" data-dl="mac" href="#">Descarregar para Mac <small>Apple M1 ou mais recente</small></a>
-      <p class="alt">Mac com processador Intel? <a data-dl="intel" href="#">Descarrega esta versão</a>.</p>
-      <p class="req">macOS 12 ou mais recente.</p>
-      <details><summary>Como abrir pela primeira vez</summary><ol>
-        <li>Abre o ficheiro descarregado e arrasta o Skyline Pool para Aplicações.</li>
-        <li>Abre-o. O Mac avisa que não consegue verificar o programador: carrega em <b>OK</b>.</li>
-        <li>Vai a Definições do Sistema, Privacidade e segurança, e carrega em <b>Abrir mesmo assim</b>.</li>
-        <li>Só tens de fazer isto uma vez.</li>
-      </ol></details>
-    </div>
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.6zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</h3>
-      <a class="btn primary" data-dl="win" href="#">Descarregar para Windows <small>64 bits</small></a>
-      <p class="alt">Instalador normal: escolhes a pasta e fica no menu Iniciar.</p>
-      <p class="req">Windows 10 ou 11.</p>
-      <details><summary>Como instalar pela primeira vez</summary><ol>
-        <li>Abre o instalador descarregado.</li>
-        <li>Se aparecer "O Windows protegeu o computador", carrega em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li>
-        <li>Segue os passos do instalador.</li>
-      </ol></details>
-    </div>
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3>
-      <a class="btn primary" data-dl="android" href="#">Descarregar para Android <small>APK</small></a>
-      <p class="alt">Para telemóveis e tablets. Joga deitado, em ecrã inteiro, com o dedo.</p>
-      <p class="req">Android 7 ou mais recente. Recomendado: telemóvel dos últimos 4 anos.</p>
-      <details><summary>Como instalar pela primeira vez</summary><ol>
-        <li>Descarrega o ficheiro no telemóvel e abre-o.</li>
-        <li>Se o Android pedir, deixa o navegador ou os Ficheiros <b>instalar apps desconhecidas</b>.</li>
-        <li>Carrega em <b>Instalar</b>. Se aparecer um aviso do Play Protect, carrega em <b>Instalar mesmo assim</b>.</li>
-      </ol></details>
-    </div>
-  </div>
-  <p class="note">Versão <span class="ver">0.4.3</span> · cerca de 250 MB · <a href="https://github.com/pokzun/skyline-pool/releases">todas as versões</a></p>
-</div></section>
+  </div></div></section>
 </main>
-
 <footer><div class="wrap">
   <div class="top">
-    <a class="logo" href="#"><img src="img/logo.svg" alt=""><span class="grad">Skyline <b>Pool</b></span></a>
+    <a class="logo" href="#"><img src="img/logo.svg" alt=""><span>Skyline <b>Pool</b></span></a>
     <nav aria-label="Rodapé"><a href="#jogo">O jogo</a><a href="#locais">Locais</a><a href="#online">Online</a><a href="#novidades">Novidades</a><a href="#perguntas">Perguntas</a><a href="#descarregar">Descarregar</a></nav>
   </div>
   <p>Os negócios dos locais são inventados. Cidades: © colaboradores do OpenStreetMap (ODbL). Relevo: Terrain Tiles (AWS Open Data). Imagem de satélite: Sentinel-2 cloudless, s2maps.eu, de EOX IT Services GmbH (contém dados Copernicus Sentinel modificados de 2016 e 2017), CC BY 4.0. Mobiliário, plantas, céus e materiais: Poly Haven (CC0). Personagens: MakeHuman (CC0). Movimentos: CMU Graphics Lab Motion Capture Database. Letra: Archivo (SIL Open Font License).</p>
@@ -489,14 +161,14 @@ footer p + p { margin-top: 10px; }
 const BASE = 'https://github.com/pokzun/skyline-pool/releases/latest/download/';
 const FILES = { mac: 'Skyline-Pool-Mac.dmg', intel: 'Skyline-Pool-Mac-Intel.dmg', win: 'Skyline-Pool-Windows.exe', android: 'Skyline-Pool-Android.apk' };
 for (const a of document.querySelectorAll('[data-dl]')) a.href = BASE + FILES[a.dataset.dl];
-// quem visita em Windows vê o Windows primeiro
-{ const c = document.querySelector('.cards'), ua = navigator.userAgent, k = /Android/i.test(ua) ? 2 : /Windows/i.test(ua) ? 1 : 0; if (k) c.prepend(c.children[k]); }
-
-// topo com fundo depois de sair da abertura
-const header = document.querySelector('header');
-const solid = () => header.classList.toggle('solid', scrollY > 40);
-addEventListener('scroll', solid, { passive: true }); solid();
-
+// quem visita em Windows ou Android vê a sua versão primeiro
+{ const c = document.querySelector('.dls'), ua = navigator.userAgent, k = /Android/i.test(ua) ? 2 : /Windows/i.test(ua) ? 1 : 0; if (k) c.prepend(c.children[k]); }
+// locais por país
+document.getElementById('filter').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);
+  for (const li of document.querySelectorAll('.places > li')) li.hidden = !!b.dataset.f && li.dataset.c !== b.dataset.f;
+});
 // separadores de Personalizar
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function pick(t) {
